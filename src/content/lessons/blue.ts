@@ -186,7 +186,7 @@ export const blueLessons: Lesson[] = [
       {
         h: "From log sources to tactics",
         p: [
-          "Map log sources to the tactics they can genuinely see: process/event logs see execution, persistence, defense evasion; identity logs see credential access and lateral movement; network metadata sees C2 and exfiltration; cloud audit sees the identity plane end to end. Sources that see nothing in your current detection set are candidates for retirement; techniques with no source are candidates for honest gap reporting. The matrix turns 'we need more logging' into a specific shopping list with IDs.",
+          "Map log sources to the tactics they can genuinely see: process/event logs see execution, persistence, stealth and impairment; identity logs see credential access and lateral movement; network metadata sees C2 and exfiltration; cloud audit sees the identity plane end to end. Sources that see nothing in your current detection set are candidates for retirement; techniques with no source are candidates for honest gap reporting. The matrix turns 'we need more logging' into a specific shopping list with IDs.",
           "The comparison that matters: overlay your detection layer with the emulation layer from the last red engagement. Techniques executed but undetected are the roadmap; techniques detected but never simulated are folklore. Both sides of that Venn diagram are work items for the purple program.",
         ],
         bullets: [

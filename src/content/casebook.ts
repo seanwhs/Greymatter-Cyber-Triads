@@ -83,7 +83,7 @@ export const casebook: CaseEntry[] = [
     year: 2023, name: "MOVEit / Cl0p", actor: "Cl0p extortion group",
     summary:
       "A SQL-injection zero-day in a widely used managed file-transfer product let attackers mass-harvest stored files from hundreds of organizations, then extort from the stolen data inventory. The blast radius compounded through MSP and downstream data sharing.",
-    attack: ["T1190 Exploit Public-Facing Application", "T1530 Data from Cloud Storage", "T1657 Financial Theft / extortion"],
+    attack: ["T1190 Exploit Public-Facing Application", "T1530 Data from Cloud Storage", "T1490 Inhibit System Recovery / extortion"],
     triad: {
       red: "The canary-file lesson in reverse: know what your data-transfer systems store, because the adversary inventories it too.",
       blue: "Edge telemetry (abnormal query patterns) plus honest data inventory were the difference between knowing and not knowing scope.",
@@ -174,5 +174,89 @@ export const casebook: CaseEntry[] = [
       purple: "Theme battery addition: agent-tool-call anomalies joined to egress. Simulate with synthetic agents only.",
     },
     reporting: ["Researcher disclosures (2025–2026)", "Vendor platform security blogs", "Treat this entry as an evolving theme, not settled history"],
+  },
+  {
+    year: 2021, name: "Colonial Pipeline", actor: "DarkSide ransomware affiliate crew",
+    summary:
+      "A single compromised VPN account — legacy, without multifactor authentication according to the company's public statement — gave DarkSide operators a path into business IT. One phishing-derived credential later, encryption swept ~100 terminals; the company shut down a fuel pipeline serving roughly half the US East Coast and paid ~$4.4M (partially recovered by the DOJ). The intrusion story was boring; the consequence mapping — IT compromise forcing operational-technology decisions — was not.",
+    attack: ["T1078 Valid Accounts", "T1133 External Remote Services", "T1486 Data Encrypted for Impact"],
+    triad: {
+      red: "The chain is two clicks and one unmanaged remote path: emulation plans should include 'stale VPN edge' as a named scenario for every OT-adjacent client.",
+      blue: "Detection here is process-level ransomware behavior on servers that never run shells (the DC-class replication burst); the real control is MFA on every remote path, no exceptions.",
+      purple: "Hypothesis: 'we can answer which servers an account touched within 48h.' Post-mortems showed hours of uncertainty — run the join drill before the intrusion picks the day.",
+    },
+    reporting: ["Colonial Pipeline public statements (May 2021)", "DOJ ransom-recovery announcements (2021)", "FBI DarkSide advisories"],
+  },
+  {
+    year: 2022, name: "MGM & Caesars — identity-plane sieges", actor: "Scattered Spider (and copycat crews)",
+    summary:
+      "Casino groups fell not to malware but to phone calls: help-desk pretexting at a cloud communications vendor reset an executive password, MFA was re-registered, and roamers took AD, ESXi, and point-of-sale adjacent systems. MGM's public filings described ~$100M of combined impact including disrupted casino floors; Caesars disclosed seven-figure-to-$20M-class costs across two incidents in a month. The crews sold access into ransomware (ALPHV-class) and treated slot systems and parking garages as messaging channels.",
+    attack: ["T1656 Impersonation", "T1078 Valid Accounts", "T1489 Service Stop", "T1490 Inhibit System Recovery"],
+    triad: {
+      red: "The entry move is a process bypass, not a binary — run authorized help-desk tests with identity-proofing scripts measured, not people shamed.",
+      blue: "The reset→MFA-change→first-sign-in triple needs to be alert-grade in every IdP; the ESXi/vCenter unmanaged-host lesson is pure telemetry-coverage homework.",
+      purple: "Theme: physical-adjacent impact. Score the detection of identity-chain events AND rehearse the no-SIEM-covers-it tabletop — because the loss was operational.",
+    },
+    reporting: ["MGM/Caesars SEC disclosures & congressional testimony (2023)", "Google/Mandiant Scattered Spider analyses", "DOJ prosecutions (2024–2025)"],
+  },
+  {
+    year: 2022, name: "LastPass — the keeper of keys, keyed", actor: "Unknown (extortion-adjacent intrusion set)",
+    summary:
+      "A password manager's own developer environment (isolated, used for source code and credentials) was breached via a vulnerability in an unused media-streaming application. The company initially described limited data; later disclosures revealed source code, cloud-service credential fragments, and customer vault metadata taken — and a follow-on wave exploiting users whose credentials lived in unsecured third-party credential-harvesting dumps. The lesson is recursive: your security vendors are part of your attack surface inventory.",
+    attack: ["T1190 Exploit Public-Facing Application", "T1555 Credentials from Password Stores", "T1530 Data from Cloud Storage"],
+    triad: {
+      red: "Assume vendor trust paths in every engagement's target graph — third-party access is the modern initial-access shortcut, documented in a decade of cases.",
+      blue: "Inventory the software supply side like an asset class: unused-but-connected appliances are exposure, and vendor incidents need a standing comms/runbook, not ad-hoc panic.",
+      purple: "Coverage question: if our identity vendor were compromised mid-week, which of our sensors would notice before their email arrives?",
+    },
+    reporting: ["LastPass public disclosures (Nov-Dec 2022, updates 2023)", "Independent security analyses (2023)", "Krebs Security reporting"],
+  },
+  {
+    year: 2024, name: "Change Healthcare", actor: "ALPHV/BlackCat affiliate (later 'SafePay' orbit)",
+    summary:
+      "A remote-access tool protected by no MFA and reachable via old credentials produced the largest documented US healthcare disruption: claims, pharmacy benefit and billing rails went down for weeks across a third of American medical visits, per the company's estimate. The $22M ransom was publicly reported; DOJ later seized much of it back through the hosting infrastructure of the group. Congress examined why a critical-infrastructure company ran a key path without MFA — an answer that was also, in 2023, a warning letter from an internal auditor.",
+    attack: ["T1078 Valid Accounts", "T1133 External Remote Services", "T1486 Data Encrypted for Impact", "T1567 Exfiltration"],
+    triad: {
+      red: "Emulation targets the crown-junction: the file-transfer/integration rails themselves, not just endpoints — the chain that mattered was a single unguarded door.",
+      blue: "This is a prevention+telemetry case: MFA coverage across every remote path is a compliance-adjacent identity metric; the detection gap was nobody watching integration servers that 'only move files'.",
+      purple: "Theme: societal dependency mapping — run this as the case study for coverage-as-risk-language with boards and regulators.",
+    },
+    reporting: ["UnitedHealth Group public statements & SEC filings (2024)", "Senate/House committee materials", "DOH/HHS 405(d) joint guidance", "DOJ seizure announcements (2024–2025)"],
+  },
+  {
+    year: 2024, name: "Operation ENDGAME & the loader economy", actor: "Initial-access malware ecosystems (IcedID, Bumblebee, Pikabot, Smokeloader, SystemBC, Lumma-class)",
+    summary:
+      "Successive international actions (2024–2026, Europol/Eurojust/DOJ-coordinated) seized thousands of servers, domains and millions in crypto behind the initial-access loaders that feed ransomware: first 'the biggest botnet operation ever' against droppers, then waves against Lumma stealer infrastructure, then phases targeting loaders like Latrodectus/Bumblebee and commodity infostealers. Every phase produced the same observation: takedowns displaced the economy — affiliates rebranded, new loaders filled voids, and victim-data availability spiked after seizure dumps.",
+    attack: ["T1105 Ingress Tool Transfer", "T1059 Command and Scripting Interpreter", "T1555 Credentials from Password Stores"],
+    triad: {
+      red: "The loader's job is boring — macro → dropper → next-stage — which is exactly why behavior rules (write-and-execute trees, script-block joins) still work long after hashes churn.",
+      blue: "Stealer-cleared accounts are a live intelligence feed: monitor exposure of your own identities in breach/stealer corpora (with legal scope) and pre-emptively rotate.",
+      purple: "Measure both: does the battery for one loader catch a renamed successor? The variant matrix was designed for exactly this ecosystem churn.",
+    },
+    reporting: ["Europol & Eurojust operation releases (2024–2026)", "DOJ press releases", "Microsoft DFIR Lumma-takedown analyses (2025)"],
+  },
+  {
+    year: 2025, name: "Retail under vishing — the UK spring wave", actor: "Scattered Spider-affiliated crews",
+    summary:
+      "In spring 2025, help-desk voice phishing knocked the lights out of British retail: a major grocer's nationalized-adjacent brand lost hundreds of millions in projected profit and weeks of online sales; a department store and others followed. The intrusion move was policy-failure theater: password reset + MFA re-registration without out-of-band proofing, then workstations and SaaS roaming. Arrests came quickly (NCA, July; later pleas), and the campaigns visibly merged with the Salesforce-extortion ecosystem under the 'Scattered Lapsus$ Hunters' banner.",
+    attack: ["T1621 MFA Request Generation", "T1078 Valid Accounts", "T1567.002 Exfiltration to Cloud Storage", "T1489 Service Stop"],
+    triad: {
+      red: "Process engagements: the deliverable is a list of identity-proofing failures with named controls — never a transcript of the trick that worked.",
+      blue: "The chain-detection recipe is now canonical: reset ∧ MFA-enrollment ∧ unseen-device sign-in in one window — build it, tune it, and rehearse the kill of the session tree, not the password.",
+      purple: "Budget conversation material: three controls (phishing-resistant MFA, OOB verification, SaaS app restrictions) out-rank half the detection stack for this profile.",
+    },
+    reporting: ["Company disclosures (M&S, Co-op, et al.) (2025)", "Google/Mandiant UNC3944/UNC6040 reporting", "NCA statements & court records (2025–2026)"],
+  },
+  {
+    year: 2025, name: "LockBit's humiliation & the Qilin tide", actor: "Ransomware ecosystem (LockBit → successor groups)",
+    summary:
+      "The year ransomware's biggest brand learned it was software, not a cartel: a CMS injection on its own affiliate-onboarding site defaced the leak site network in classic opsec irony; law-enforcement actions (Operation Cronos) seized its infrastructure and charged administrators; affiliates defected to Qilin and a swarm of smaller crews. Industry analyses (GRIT 2026) recorded Qilin inheriting the lead while the overall extortion economy kept growing — fragmentation, not shrinkage. The lesson for defenders: threat landscapes are markets, and takedowns are reorganizations.",
+    attack: ["T1583.001 Acquire Infrastructure", "T1486 Data Encrypted for Impact", "T1490 Inhibit System Recovery"],
+    triad: {
+      red: "Emulation brands change but chains persist: rehearse the current market leaders' documented stacks, then re-score quarterly as the market shares move.",
+      blue: "Detection portfolios should be brand-agnostic by design — encrypt-behavior rules catch Qilin, Play, or the rebranded successor without IOC updates.",
+      purple: "Use market shifts as heatmap events: when a group collapses, your coverage question becomes 'which replacement crew's TTPs do we not score?'—and that goes into the retest plan.",
+    },
+    reporting: ["Europol/FBI Operation Cronos releases (2024–2025)", "Recorded Future & SOCRIDX leak-site analyses", "Guidepoint GRIT 2026 ransomware report (Qilin spotlight)"],
   },
 ];

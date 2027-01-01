@@ -12,6 +12,8 @@ export const metadata: Metadata = {
 
 const sideColors = { red: "#ef4444", blue: "#3b82f6", purple: "#a855f7" };
 
+const anchor = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
 export default function CasebookPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
@@ -25,7 +27,7 @@ export default function CasebookPage() {
       </p>
       <div className="mt-10 space-y-6">
         {casebook.map((entry) => (
-          <Card key={entry.name}>
+          <Card key={entry.name} id={anchor(entry.name)} className="scroll-mt-24">
             <CardHeader>
               <div className="flex flex-wrap items-baseline gap-3">
                 <span className="font-mono text-sm text-muted-foreground">{entry.year}</span>

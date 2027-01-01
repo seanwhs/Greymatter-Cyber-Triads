@@ -8,7 +8,7 @@
 | [Architecture: Data](architecture/data-architecture.md) | Content-as-code, schema, XP identity, fallbacks |
 | [Architecture: Security](architecture/security-architecture.md) | Auth, authorization, abuse resistance, content safety |
 | [Deployment](DEPLOYMENT.md) | GitHub → Vercel → Neon → Clerk, step by step |
-| [Release Notes](RELEASE-NOTES.md) | v1.0.0 — what shipped |
+| [Release Notes](RELEASE-NOTES.md) | v1.0.0 + v1.1.0 — what shipped |
 | [User Guide](guides/user-guide.md) | For learners: tracks, quizzes, katas, games, progress |
 | [Admin Guide](guides/admin-guide.md) | For operators: env, data, content upkeep, moderation |
 | [Developer Onboarding](guides/developer-onboarding.md) | First day: setup, invariants, gates, where things live |

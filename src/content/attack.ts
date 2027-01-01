@@ -29,6 +29,8 @@ export const attackTactics: AttackTactic[] = [
       ["T1586", "Compromise Accounts", "Existing legitimate accounts taken over for trust"],
       ["T1587", "Develop Capabilities", "Malware, certs, and signing built or bought"],
       ["T1588", "Obtain Capabilities", "Tooling acquired — offensive frameworks, exploits, stolen certs"],
+      ["T1608", "Stage Capabilities", "Payloads, lures and infrastructure parked where the campaign will fetch them"],
+      ["T1608.007", "AI Result Poisoning", "Search/answer-engine results tuned so agents recommend attacker assets (new in v20 — watch agent citations)"],
     ],
   },
   {
@@ -55,6 +57,8 @@ export const attackTactics: AttackTactic[] = [
       ["T1204.002", "Malicious File", "User opens the payload — correlated with email telemetry"],
       ["T1053", "Scheduled Task/Job", "Task creation events; the boring stage with the clean telemetry"],
       ["T1610", "Deploy Container", "Orchestrator audit for hostile workloads"],
+      ["T1698", "Indirect Prompt Injection", "Instructions hidden in content an AI agent retrieves; the injection is in what the agent reads (new in v20)"],
+      ["T1699", "Direct Prompt Injection", "Guardrail-override conversations in agent/LLM interfaces; session transcripts are the witness (new in v20)"],
     ],
   },
   {
@@ -65,6 +69,7 @@ export const attackTactics: AttackTactic[] = [
       ["T1547.001", "Registry Run Keys / Startup Folder", "Small writes with big consequences; diffable"],
       ["T1505.003", "Web Shell", "Server processes spawning interpreters — the parent-child alert"],
       ["T1136", "Create Account", "Account creation outside provisioning processes"],
+      ["T1136.001", "Local Account", "Server-side human accounts: rare, loud, backdoor-shaped"],
       ["T1098", "Account Manipulation", "Delegation, federation, and consent changes"],
       ["T1546", "Event Triggered Execution", "Triggers and profiles — fire on change events"],
       ["T1037", "Boot or Logon Initialization Scripts", "Logon scripts and profile edits"],
@@ -85,17 +90,30 @@ export const attackTactics: AttackTactic[] = [
     ],
   },
   {
-    id: "TA0005", name: "Defense Evasion", blurb: "Looking legitimate or breaking the watcher — where stealth bends perception and impairment breaks knowledge.",
+    id: "TA0005", name: "Stealth", blurb: "Looking legitimate — concealment that leaves defensive systems intact (formerly Defense Evasion; split in ATT&CK v19, April 2026).",
     techniques: [
       ["T1027", "Obfuscated Files or Information", "Entropy outliers, packed sections, encoded payloads"],
       ["T1036", "Masquerading", "Legit names in wrong paths/parents/contexts — beat with baselines"],
-      ["T1070", "Indicator Removal", "Log clearing and file deletion as events — cleanup is telemetry"],
-      ["T1562.001", "Impair Defenses: Disable/Modify Tools", "Agent tampering — off-host shipping turns it into evidence"],
-      ["T1562.002", "Disable Windows Event Logging", "Audit policy changes — a config event in itself"],
+      ["T1070", "Indicator Removal", "Deletion/timestomp artifacts as events — cleanup is telemetry (event-log clearing now belongs to Defense Impairment as T1685.00x)"],
       ["T1218", "System Binary Proxy Execution", "Trusted binaries running unexpected logic — one odd tree line"],
       ["T1140", "Deobfuscate/Decode Files", "Decoder execution adjacent to encoded content"],
       ["T1564", "Hide Artifacts", "Expected entries going missing — absence detection counters it"],
       ["T1497", "Virtualization/Sandbox Evasion", "Analysis-aware behavior — sandboxes report the checks"],
+    ],
+  },
+  {
+    id: "TA0112", name: "Defense Impairment", blurb: "Breaking the watcher — the second half of old Defense Evasion: degrade, disable, or poison the systems that produce knowledge (new tactic, ATT&CK v19).",
+    techniques: [
+      ["T1685", "Disable or Modify Tools", "Sensor/AV/logging tampering; replaces T1562 'Impair Defenses' — off-host shipping turns attempts into evidence"],
+      ["T1685.001", "Disable or Modify Tools", "The v19 successor of the classic kill-the-EDR technique"],
+      ["T1685.002", "Disable or Modify Cloud Logs", "Trail/diagnostic-setting edits — the config event is loud if anyone watches it"],
+      ["T1685.004", "Disable or Modify Linux Audit System", "auditd rules and immutable flag edits"],
+      ["T1685.005", "Clear Windows Event Logs", "1102-class events: the clearing IS the alert"],
+      ["T1685.007", "Impair Autonomous Defenses", "Adversarial prompts embedded in artifacts so LLM-assisted triage misses or stops early (new in v20)"],
+      ["T1686", "Disable or Modify System Firewall", "Host/cloud firewall edits — egress quietly widened, then used"],
+      ["T1686.001", "Disable or Modify Cloud Firewall", "Security-group and NACL edits — the cloud edge quietly re-opened"],
+      ["T1484.001", "Group Policy Modification", "Policy as a weapon: machine-wide settings changed via SYSVOL — file + event join (moved to this tactic in v19)"],
+      ["T1222", "File and Directory Permissions Modification", "ACL edits that enable later hides — diff the perms, not just the payloads"],
     ],
   },
   {
@@ -107,8 +125,12 @@ export const attackTactics: AttackTactic[] = [
       ["T1110", "Brute Force", "Auth failure patterns; lockout math separates spray from noise"],
       ["T1110.003", "Password Spraying", "One password, many users — low-and-slow auth anomalies"],
       ["T1558.003", "Kerberoasting", "RC4 TGS bursts from single principals"],
+      ["T1621", "MFA Request Generation", "Push-bombing and fatigue: challenge volume per user is the story"],
+      ["T1697", "Steal Application-Specific Passwords", "Forgotten app-password paths bypass MFA — auth-method joins catch the first use (new in v20)"],
       ["T1555", "Credentials from Password Stores", "Browser and vault access patterns"],
       ["T1552", "Unsecured Credentials", "Config files, key material in plain sight"],
+      ["T1552.001", "Credentials in Files", "Config dumps, mounted secrets, unattend files — first-seen readers convict"],
+      ["T1552.004", "Private Keys", "SSH key material reads/edits — the Linux lateral-movement tell"],
       ["T1552.005", "Cloud Instance Metadata API", "Metadata endpoint access from workloads — SSRF's favorite door"],
       ["T1539", "Steal Web Session Cookie", "Cookie theft beats password theft — session anomalies matter"],
       ["T1528", "Steal Application Access Token", "OAuth token theft — token replay from new contexts"],
@@ -121,6 +143,7 @@ export const attackTactics: AttackTactic[] = [
       ["T1046", "Network Service Discovery", "Port and service probes from internal hosts"],
       ["T1057", "Process Discovery", "Process listing anomalies on servers"],
       ["T1069", "Permission Groups Discovery", "Group membership queries — recon storms are visible"],
+      ["T1613", "Container & Resource Discovery", "Kubernetes API enumerations from in-pod principals — orchestrator audit sees it"],
       ["T1083", "File and Directory Discovery", "Share and file enumeration before collection"],
       ["T1087", "Account Discovery", "Account listing; volume and sequence matter"],
       ["T1135", "Network Share Discovery", "Share enumeration across the estate"],
@@ -150,6 +173,8 @@ export const attackTactics: AttackTactic[] = [
       ["T1114", "Email Collection", "Mailbox enumeration at volume"],
       ["T1119", "Automated Collection", "Scripted sweeps — rhythm anomalies"],
       ["T1560", "Archive Collected Data", "Archive creation after mass reads — the staging signature"],
+      ["T1114.003", "Inbox Rules", "Mailbox cleanup rules as persistence — the identity-plane crime scene"],
+      ["T1530", "Data from Cloud Storage", "Direct provider-API reads; audit streams see the whole story"],
     ],
   },
   {
@@ -165,6 +190,8 @@ export const attackTactics: AttackTactic[] = [
       ["T1572", "Protocol Tunneling", "Tunnel patterns against protocol baselines"],
       ["T1573", "Encrypted Channel", "TLS fingerprints identify tooling; behavior convicts"],
       ["T1568", "Dynamic Resolution", "Fast-flux and DNS-based rendezvous — passive DNS sees it"],
+      ["T1219", "Remote Access Software", "First-seen remote tool installs — the help-desk intrusion tell, and MSP abuse's twin"],
+      ["T1568.002", "Domain Generation Algorithms", "Entropy + first-seen + NX-ratio per client convicts algorithmic domains"],
     ],
   },
   {
@@ -178,6 +205,7 @@ export const attackTactics: AttackTactic[] = [
       ["T1029", "Scheduled Transfer", "Patient drip exfil — long-window volume baselines"],
       ["T1030", "Data Transfer Size Limits", "Chunked transfer patterns — rhythm analysis"],
       ["T1020", "Automated Exfiltration", "Scripted exits — automation rhythm anomalies"],
+      ["T1700", "AI-Enabled Exfiltration", "An agent pointed at its own permissions doing the export — the newest exit; transcript + destination tell (new in v20)"],
     ],
   },
   {
@@ -198,3 +226,33 @@ export const attackTechniqueCount = attackTactics.reduce((s, t) => s + t.techniq
 
 export const attackById: Record<string, { name: string; tactic: string; note: string }> = {};
 for (const t of attackTactics) for (const [id, name, note] of t.techniques) attackById[id] = { name, tactic: t.name, note };
+
+/**
+ * ATT&CK v19 (April 2026) replaced the Defense Evasion tactic with Stealth
+ * (TA0005) and Defense Impairment (TA0112), revoking/reassigning a family of
+ * rule labels in the process. This crosswalk maps the retired IDs to their
+ * current homes so older lesson references (and your rule inventory) still
+ * resolve. Re-verify against MITRE's published crosswalk before remapping
+ * production labels.
+ */
+export const attackCrosswalk: { from: string; to: string }[] = [
+  { from: "T1562", to: "T1685" },
+  { from: "T1562.001", to: "T1685" },
+  { from: "T1562.002", to: "T1685.001" },
+  { from: "T1562.004", to: "T1686" },
+  { from: "T1562.007", to: "T1686.001" },
+  { from: "T1562.008", to: "T1685.002" },
+  { from: "T1562.012", to: "T1685.004" },
+  { from: "T1070.001", to: "T1685.005" },
+  { from: "T1070.002", to: "T1685.006" },
+];
+
+for (const { from, to } of attackCrosswalk) {
+  if (attackById[to] && !attackById[from]) {
+    attackById[from] = {
+      name: `${attackById[to].name} (v19 crosswalk)`,
+      tactic: attackById[to].tactic,
+      note: `Retired ID — v19 reassigned this behavior; current ID: ${to}`,
+    };
+  }
+}

@@ -1060,7 +1060,7 @@ export const redLessons: Lesson[] = [
       "The discriminator is the join, never the single event",
     ],
     attack: {
-      tactic: "Defense Evasion",
+      tactic: "Stealth",
       techniques: [
         ["T1036", "Masquerading"],
         ["T1027", "Obfuscated Files or Information"],
@@ -1146,11 +1146,11 @@ export const redLessons: Lesson[] = [
       "Approved impairments get a time box, an approver on call, and a re-enable step",
     ],
     attack: {
-      tactic: "Defense Evasion",
+      tactic: "Defense Impairment",
       techniques: [
-        ["T1562.001", "Impair Defenses: Disable or Modify Tools"],
+        ["T1685", "Disable or Modify Tools — the sensor kill (was T1562.001)"],
         ["T1070", "Indicator Removal"],
-        ["T1562.002", "Impair Defenses: Disable Windows Event Logging"],
+        ["T1685.005", "Clear Windows Event Logs — 1102 is the alert"],
       ],
     },
     cross: {
@@ -1232,10 +1232,10 @@ export const redLessons: Lesson[] = [
       "Modern sensors catch textbook techniques; the value is the precise coverage map",
     ],
     attack: {
-      tactic: "Defense Evasion",
+      tactic: "Defense Impairment",
       techniques: [
-        ["T1562.001", "Impair Defenses — sensor context"],
-        ["T1036", "Masquerading — sensor-view framing"],
+        ["T1685", "Disable or Modify Tools — sensor context"],
+        ["T1036", "Masquerading — sensor-view framing (Stealth)"],
       ],
     },
     cross: {

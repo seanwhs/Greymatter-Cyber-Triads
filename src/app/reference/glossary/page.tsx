@@ -16,7 +16,7 @@ export default function GlossaryPage() {
       <p className="mt-2 text-muted-foreground">{glossary.length} terms, sorted A→Z.</p>
       <dl className="mt-8 grid gap-3 md:grid-cols-2">
         {sorted.map((t) => (
-          <div key={t.term} className="rounded-lg border bg-card p-4">
+          <div key={t.term} id={t.term.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")} className="scroll-mt-24 rounded-lg border bg-card p-4">
             <dt className="text-sm font-bold">{t.term}</dt>
             <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{t.def}</dd>
           </div>

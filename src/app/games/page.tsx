@@ -4,13 +4,15 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
-export const metadata: Metadata = { title: "Games", description: "Judgment drills for the triad: duel, triage, chains, and rule-writing." };
+export const metadata: Metadata = { title: "Games", description: "Judgment drills for the triad: duel, triage, chains, rule-writing, attribution, and the budget grind." };
 
 const games = [
   { slug: "duel", name: "Triad Duel", desc: "24 scenarios, three candidate moves — pick the one that best serves the loop. The judgment game of the whole site.", tag: "judgment" },
   { slug: "signal", name: "Signal or Noise", desc: "Read synthetic telemetry lines and call them: suspicious or benign? Streak scoring, explanations on every call.", tag: "triage" },
   { slug: "chains", name: "Chain Builder", desc: "Shuffled ATT&CK steps — order them into the coherent chain before the clock in your head runs out.", tag: "tradecraft" },
   { slug: "golf", name: "Detection Golf", desc: "12 holes: given a behavior, choose the rule that catches it with the fewest false positives. Par is precision.", tag: "rules" },
+  { slug: "attributor", name: "Attribution Lab", desc: "12 behavior fragments from the Intel Library — match the TTP cluster to the documented profile. Pattern literacy, not naming games.", tag: "intel" },
+  { slug: "budget", name: "Breach Budget", desc: "Ten boardroom agenda items, $120k each, one allocation per scene. Spend for consequence, not for slides.", tag: "decisions" },
 ];
 
 export default function GamesPage() {

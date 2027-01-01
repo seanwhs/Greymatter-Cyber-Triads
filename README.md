@@ -15,11 +15,14 @@ RED (attack & emulate)  →  evidence  →  BLUE (detect & respond)
 | | |
 |---|---|
 | **Curriculum** | 54 lessons — 3 tracks × 6 stages × 3 lessons, each with objectives, sections, key points, ATT&CK mapping, cross-triad views and a lab |
-| **Quizzes** | 300 questions (5 per lesson + 30 cross-triad arena), 80% pass line, weakness-weighted arena |
+| **Quizzes** | 310 questions (5 per lesson + 40 cross-triad arena), 80% pass line, weakness-weighted arena |
 | **Katas** | 12 artifact-graded exercises (4 per track) — checklists of deliverables, not opinions |
-| **Casebook** | 14 documented intrusions/detections from public reporting, retold as triad lessons |
-| **Reference** | 14-tactic ATT&CK catalog with telemetry notes · 116-term glossary |
-| **Games** | Triad Duel (24 scenarios) · Signal or Noise (24 telemetry calls) · Chain Builder (8 chains) · Detection Golf (12 holes) |
+| **Casebook** | 21 documented intrusions/detections from public reporting, retold as triad lessons |
+| **Reference** | 15-tactic ATT&CK catalog (v19/v20 era: Stealth + Defense Impairment, v19 crosswalk, v20 AI techniques) with telemetry notes · 189-term glossary |
+| **Intel library** | 12 documented threat profiles — chain, detection notes, safe rehearsal plans (e.g. Cozy Bear → Volt Typhoon → Scattered Spider) |
+| **Recipes & sensors** | 28 detection recipes (hypothesis → join → pitfalls → response) · 16-source telemetry atlas with cost & silent-death notes |
+| **Playbooks & notes** | 8 runnable drill playbooks · 8 field-note essays · Career Compass (cert ladder, ranges, reading) |
+| **Games** | Triad Duel (24) · Signal or Noise (24) · Chain Builder (8) · Detection Golf (12) · Attribution Lab (12 fragments) · Breach Budget (10 scenarios) |
 | **Paths** | 7 role paths (SOC analyst → detection engineer → hunter → purple lead → red operator → cloud defender → program owner) |
 | **Tools** | 5 SOC calculators: log volume, triage queue (Erlang-C), chain-detection probability, hunt cost, blind window |
 | **Progress** | XP identity `xp = 15·lessons + 10·quiz-passes + 25·katas`, 6 levels, 12 badges, leaderboard — all server-derived and idempotent |
@@ -28,6 +31,8 @@ RED (attack & emulate)  →  evidence  →  BLUE (detect & respond)
 
 Next.js 16 (App Router, Turbopack) · React 19 · TypeScript strict · Tailwind CSS v4 ·
 shadcn/ui · Clerk (auth, optional) · Neon Postgres + Drizzle ORM (optional) · Zod validation.
+
+Search everything with **⌘K**. A ⌘K index covers lessons, profiles, recipes, techniques and terms.
 
 **Runs with zero external services**: without Clerk keys the site is in guest mode (progress in
 `localStorage`, merged on first sign-in); without `DATABASE_URL` writes land in an in-memory demo
@@ -45,7 +50,7 @@ Gates:
 ```bash
 npm run validate     # content integrity (XP identity, quiz coverage, link resolution)
 npm run typecheck    # tsc --noEmit
-npm run build        # production build, ~90 static pages
+npm run build        # production build, ~127 static pages
 ```
 
 ## Deploy (GitHub + Vercel, free tier)
@@ -64,10 +69,14 @@ Full walkthrough: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 ## Repository layout
 
 ```
-src/app/            App Router pages + API routes (progress, quiz, kata, leaderboard, stats)
+src/app/            App Router pages (/intel, /detections, /playbooks, /notes, /resources,
+                    /reference/telemetry, + /games/{attributor,budget}) + API routes
 src/content/        The curriculum: lessons/{red,blue,purple}.ts, quiz/, games.ts, attack.ts,
-                    glossary.ts, casebook.ts, katas.ts, paths.ts, badges.ts, tracks.ts
+                    glossary.ts, casebook.ts, katas.ts, paths.ts, badges.ts, tracks.ts,
+                    + libraries: intel.ts, detections.ts, telemetry.ts, playbooks.ts,
+                      notes.ts, resources.ts
 src/components/     shadcn/ui subset + site/lesson/games/kata/tools components
+                    (+ command palette: ⌘K search across every module)
 src/hooks/          use-progress — client progress engine (localStorage ⇄ server merge)
 src/lib/            repo (Drizzle⇄demo), xp derivation, auth adapter, demo store
 db/                 Drizzle schema + client + seed

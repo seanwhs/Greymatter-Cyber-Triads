@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
-import { Show, SignInButton } from "@clerk/nextjs";
+import { SignInButton, SignedOut } from "@clerk/nextjs";
 
 const clerkEnabled = !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
 const trackColors = { red: "#ef4444", blue: "#3b82f6", purple: "#a855f7" };
@@ -47,11 +47,11 @@ export default function DashboardPage() {
           </p>
         </div>
         {clerkEnabled && (
-          <Show when="signed-out">
+          <SignedOut>
             <SignInButton mode="modal">
               <Button>Sign in to sync</Button>
             </SignInButton>
-          </Show>
+          </SignedOut>
         )}
       </div>
 
@@ -136,6 +136,28 @@ export default function DashboardPage() {
               </div>
             );
           })}
+        </CardContent>
+      </Card>
+
+      {/* Library nudge */}
+      <Card className="mt-6">
+        <CardHeader className="pb-2">
+          <CardTitle className="flex items-center gap-2 text-base"><Sparkles className="size-4 text-triad-purple" /> From the library</CardTitle>
+          <CardDescription>Where the curriculum hands off to the working shelf.</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-wrap gap-2">
+          {[
+            { href: "/intel", label: "Pick a threat profile" },
+            { href: "/detections", label: "Steal a detection recipe" },
+            { href: "/reference/telemetry", label: "Check your sensor map" },
+            { href: "/playbooks", label: "Run a drill playbook" },
+            { href: "/games/attributor", label: "Play Attribution Lab" },
+            { href: "/games/budget", label: "Play Breach Budget" },
+            { href: "/notes", label: "Read a field note" },
+            { href: "/resources", label: "Career compass" },
+          ].map((l) => (
+            <Link key={l.href} href={l.href} className="rounded-md border px-2.5 py-1.5 text-xs hover:bg-accent">{l.label} →</Link>
+          ))}
         </CardContent>
       </Card>
 

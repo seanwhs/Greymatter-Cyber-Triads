@@ -17,6 +17,9 @@ export const badges: BadgeDef[] = [
   { id: "blue-belt", name: "Blue Belt", how: "Complete all 18 Blue Track lessons." },
   { id: "purple-belt", name: "Purple Belt", how: "Complete all 18 Purple Track lessons." },
   { id: "triad-master", name: "Triad Master", how: "Reach the Triad Master level (all tracks + katas + quizzes)." },
+  { id: "stage-clearer", name: "Stage Cleared", how: "Complete all three lessons of any single stage in a track." },
+  { id: "marathon", name: "Marathon Runner", how: "Complete 25 lessons across the triad." },
+  { id: "quiz-ace", name: "Quiz Ace", how: "Pass 25 lesson quizzes." },
 ];
 
 export const badgeById = Object.fromEntries(badges.map((b) => [b.id, b]));

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, GraduationCap, Crosshair, Shield, RefreshCcw, Trophy, Target, Layers } from "lucide-react";
+import { ArrowRight, BookOpen, GraduationCap, Crosshair, Shield, RefreshCcw, Trophy, Target, Layers, Eye, Database, FileText, Radar } from "lucide-react";
 import { tracks } from "@/content/tracks";
 import { allLessons, totalMinutes } from "@/content/lessons";
 import { allQuiz } from "@/content/quiz";
@@ -7,6 +7,11 @@ import { katas } from "@/content/katas";
 import { casebook } from "@/content/casebook";
 import { glossary } from "@/content/glossary";
 import { attackTechniqueCount } from "@/content/attack";
+import { intelProfiles } from "@/content/intel";
+import { detectionRecipes } from "@/content/detections";
+import { telemetrySources } from "@/content/telemetry";
+import { playbooks } from "@/content/playbooks";
+import { fieldNotes } from "@/content/notes";
 import { TriadLoop } from "@/components/site/triad-loop";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,6 +26,9 @@ export default function HomePage() {
     { label: "ATT&CK techniques", value: attackTechniqueCount, icon: Layers },
     { label: "Katas", value: katas.length, icon: BookOpen },
     { label: "Case studies", value: casebook.length, icon: BookOpen },
+    { label: "Threat profiles", value: intelProfiles.length, icon: Radar },
+    { label: "Detection recipes", value: detectionRecipes.length, icon: FileText },
+    { label: "Telemetry sources", value: telemetrySources.length, icon: Database },
     { label: "Glossary terms", value: glossary.length, icon: Layers },
   ];
 
@@ -38,8 +46,8 @@ export default function HomePage() {
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
             Attack like the adversary, defend like an engineer, and close the loop that turns
-            every engagement into durable coverage. 54 lessons, 300 questions, 12 artifact-graded
-            katas — organized around one idea: <span className="text-foreground">the loop</span>.
+            every engagement into durable coverage. 54 lessons, 310 questions, 12 artifact-graded
+            katas — plus a working library — 12 threat profiles, a detection recipe book, a telemetry atlas, runnable drill playbooks — all organized around one idea: <span className="text-foreground">the loop</span>.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Button size="lg" asChild>
@@ -127,7 +135,7 @@ export default function HomePage() {
 
       {/* Stats */}
       <section className="mx-auto max-w-7xl px-4 py-16">
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-6">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-9">
           {stats.map((s) => (
             <Card key={s.label} className="p-4 text-center">
               <s.icon className="mx-auto size-5 text-triad-purple" />
@@ -141,14 +149,45 @@ export default function HomePage() {
         </p>
       </section>
 
+      {/* Library */}
+      <section className="mx-auto max-w-7xl px-4 pb-16">
+        <h2 className="text-center text-3xl font-bold">The working library</h2>
+        <p className="mx-auto mt-2 max-w-xl text-center text-muted-foreground">
+          Everything a triad team references daily, cross-linked to the curriculum — no login, no paywall.
+        </p>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {[
+            { href: "/intel", icon: Radar, color: "#ef4444", title: "Threat Intel Library", desc: "12 documented profiles as training material: chain, detection notes, safe rehearsal plans." },
+            { href: "/detections", icon: FileText, color: "#3b82f6", title: "Detection Recipe Book", desc: "28 written-out recipes: hypothesis, join, pitfalls, FP budget, first response move." },
+            { href: "/reference/telemetry", icon: Database, color: "#a855f7", title: "Telemetry Atlas", desc: "16 sources: events worth paying for, join fields, honest costs, quiet ways they die." },
+            { href: "/playbooks", icon: Target, color: "#a855f7", title: "Drill Playbooks", desc: "8 runnable exercises with timings, artifacts, and the failure modes to avoid." },
+            { href: "/notes", icon: Eye, color: "#3b82f6", title: "Field Notes", desc: "Essays on the practice: dying detections, honest metrics, vishing, agents on the payroll." },
+            { href: "/resources", icon: Layers, color: "#64748b", title: "Career Compass", desc: "Cert ladders mapped to the triad, ranges that build real muscle, the canonical shelf." },
+          ].map((c) => (
+            <Link key={c.href} href={c.href} className="group">
+              <Card className="h-full transition-colors group-hover:border-primary/50">
+                <CardHeader>
+                  <c.icon className="size-5" style={{ color: c.color }} />
+                  <CardTitle className="text-lg">{c.title}</CardTitle>
+                  <CardDescription>{c.desc}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <span className="text-xs font-medium text-triad-purple">Open →</span>
+                </CardContent>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Paths + games strip */}
       <section className="mx-auto max-w-7xl px-4 pb-20">
         <div className="grid gap-6 md:grid-cols-3">
           <Card>
             <CardHeader>
               <Trophy className="size-5 text-warning" />
-              <CardTitle>7 role paths</CardTitle>
-              <CardDescription>Ordered journeys from SOC analyst to program owner, each with a milestone artifact.</CardDescription>
+              <CardTitle>7 role paths + career compass</CardTitle>
+              <CardDescription>Ordered journeys from SOC analyst to program owner, each with a milestone artifact — plus the cert/range map in the Career Compass.</CardDescription>
             </CardHeader>
             <CardContent>
               <Button variant="ghost" className="px-0" asChild><Link href="/paths">Find your path →</Link></Button>
@@ -157,8 +196,8 @@ export default function HomePage() {
           <Card>
             <CardHeader>
               <Target className="size-5 text-triad-blue" />
-              <CardTitle>4 training games</CardTitle>
-              <CardDescription>Triad Duel, Signal or Noise, Chain Builder, and Detection Golf — judgment drills, not trivia.</CardDescription>
+              <CardTitle>6 training games</CardTitle>
+              <CardDescription>Triad Duel, Signal or Noise, Chain Builder, Detection Golf, Attribution Lab and Breach Budget — judgment drills, not trivia.</CardDescription>
             </CardHeader>
             <CardContent>
               <Button variant="ghost" className="px-0" asChild><Link href="/games">Play →</Link></Button>

@@ -4,10 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ChevronDown, Zap } from "lucide-react";
-import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
+import { SignedIn, SignedOut, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import { LogoWordmark } from "./logo";
 import { Button } from "@/components/ui/button";
 import { useProgress } from "@/hooks/use-progress";
+import { CommandPalette } from "./command-palette";
 import { cn } from "@/lib/utils";
 
 const clerkEnabled = !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
@@ -27,9 +28,10 @@ const nav: { label: string; href: string; items?: { label: string; href: string;
     label: "Practice",
     href: "/quiz",
     items: [
-      { label: "Quiz arena", href: "/quiz", desc: "300 questions, spaced review" },
+      { label: "Quiz arena", href: "/quiz", desc: "310 questions, spaced review" },
       { label: "Katas", href: "/katas", desc: "Artifact-graded exercises" },
-      { label: "Games", href: "/games", desc: "Duel, signal, chains, golf" },
+      { label: "Games", href: "/games", desc: "Six drills: duel → budget" },
+      { label: "Drill playbooks", href: "/playbooks", desc: "Runnable exercise designs" },
     ],
   },
   {
@@ -37,8 +39,13 @@ const nav: { label: string; href: string; items?: { label: string; href: string;
     href: "/casebook",
     items: [
       { label: "Casebook", href: "/casebook", desc: "Documented intrusions as lessons" },
+      { label: "Threat intel library", href: "/intel", desc: "12 documented profiles" },
+      { label: "Detection recipes", href: "/detections", desc: "The recipe book" },
+      { label: "Telemetry atlas", href: "/reference/telemetry", desc: "The sensor map" },
       { label: "ATT&CK reference", href: "/reference/attack", desc: "The technique catalog" },
       { label: "Glossary", href: "/reference/glossary", desc: "The triad's vocabulary" },
+      { label: "Field notes", href: "/notes", desc: "Program essays" },
+      { label: "Career compass", href: "/resources", desc: "Certs, ranges, reading" },
       { label: "Tools", href: "/tools", desc: "SOC calculators" },
     ],
   },
@@ -101,6 +108,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
+          <CommandPalette />
           {progress.loaded && (
             <Link
               href="/dashboard"
@@ -113,17 +121,17 @@ export function SiteHeader() {
           )}
           {clerkEnabled ? (
             <>
-              <Show when="signed-out">
+              <SignedOut>
                 <SignInButton mode="modal">
                   <Button variant="ghost" size="sm">Sign in</Button>
                 </SignInButton>
                 <SignUpButton mode="modal">
                   <Button size="sm">Start free</Button>
                 </SignUpButton>
-              </Show>
-              <Show when="signed-in">
+              </SignedOut>
+              <SignedIn>
                 <UserButton />
-              </Show>
+              </SignedIn>
             </>
           ) : (
             <Button size="sm" variant="secondary" asChild>

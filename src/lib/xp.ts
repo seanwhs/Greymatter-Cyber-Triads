@@ -53,5 +53,13 @@ export function deriveBadges(facts: ProgressFacts): string[] {
   if ([...completed].filter((s) => lessonBySlug[s]?.track === "blue").length >= 18) out.push("blue-belt");
   if ([...completed].filter((s) => lessonBySlug[s]?.track === "purple").length >= 18) out.push("purple-belt");
   if (completed.size >= 54 && quizzes.size >= 54 && katas.size >= 12) out.push("triad-master");
+  const stageCounts = new Map<string, number>();
+  for (const s of completed) {
+    const l = lessonBySlug[s];
+    if (l) stageCounts.set(`${l.track}:${l.stage}`, (stageCounts.get(`${l.track}:${l.stage}`) ?? 0) + 1);
+  }
+  if ([...stageCounts.values()].some((n) => n >= 3)) out.push("stage-clearer");
+  if (completed.size >= 25) out.push("marathon");
+  if (quizzes.size >= 25) out.push("quiz-ace");
   return out;
 }

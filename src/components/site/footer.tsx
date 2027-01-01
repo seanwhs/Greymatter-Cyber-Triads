@@ -17,6 +17,7 @@ const cols: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/quiz", label: "Quiz arena" },
       { href: "/katas", label: "Katas" },
       { href: "/games", label: "Games" },
+      { href: "/playbooks", label: "Drill playbooks" },
       { href: "/tools", label: "SOC calculators" },
     ],
   },
@@ -24,9 +25,20 @@ const cols: { title: string; links: { href: string; label: string }[] }[] = [
     title: "Library",
     links: [
       { href: "/casebook", label: "Casebook" },
+      { href: "/intel", label: "Threat intel library" },
+      { href: "/detections", label: "Detection recipes" },
+      { href: "/reference/telemetry", label: "Telemetry atlas" },
       { href: "/reference/attack", label: "ATT&CK reference" },
       { href: "/reference/glossary", label: "Glossary" },
-      { href: "/about", label: "About & ethics" },
+    ],
+  },
+  {
+    title: "Perspectives",
+    links: [
+      { href: "/notes", label: "Field notes" },
+      { href: "/resources", label: "Career compass" },
+      { href: "/ethics", label: "Ethics & RoE" },
+      { href: "/about", label: "About the triad" },
     ],
   },
 ];
@@ -34,7 +46,7 @@ const cols: { title: string; links: { href: string; label: string }[] }[] = [
 export function SiteFooter() {
   return (
     <footer className="border-t bg-card/50">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-3 lg:grid-cols-5">
         <div>
           <div className="flex items-center gap-2">
             <Logo size={24} />
