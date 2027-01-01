@@ -51,6 +51,7 @@ library. Everything below ships static, guest-mode-first, Vercel-free-tier-frien
   sitemap covers the new routes (~127 static pages).
 
 ### Engineering
+- **Clerk Core 3 compatibility**: `<SignedIn>`/`<SignedOut>` replaced with `<Show when="signed-in|signed-out">` in the header and dashboard (removed control components throw during prerender under Core 3 apps — this was the Vercel build failure at *Collecting page data*). Verified with a Clerk-keys-present build.
 - `scripts/validate.ts` extended: intel/recipe/telemetry/playbook/note integrity, cross-module
   reference resolution (d- ids, profiles, telemetry sources, lesson links), new game shapes,
   updated counts. Content-as-code stays the gate: typecheck + validate + build, zero services.
