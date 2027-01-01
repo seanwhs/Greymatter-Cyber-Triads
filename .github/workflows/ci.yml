@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Content validation
+        run: npm run validate
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Build (no external services required — guest mode)
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://greymatter-cyber-triads.vercel.app
+
+      # Optional DB smoke: only runs when a Neon URL is provided as a secret.
+      - name: Database smoke (optional)
+        if: ${{ secrets.DATABASE_URL != '' }}
+        run: npm run db:seed
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}

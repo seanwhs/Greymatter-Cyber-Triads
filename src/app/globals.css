@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Greymatter Cyber Triads — dark cyber theme. Triad accents:
+   red #ef4444 · blue #3b82f6 · purple #a855f7 (the bridge color). */
+
+:root {
+  --background: #070b14;
+  --foreground: #dbe4f0;
+  --card: #0b1120;
+  --card-foreground: #dbe4f0;
+  --popover: #0b1120;
+  --popover-foreground: #dbe4f0;
+  --primary: #8b5cf6;
+  --primary-foreground: #0a0713;
+  --secondary: #111a2e;
+  --secondary-foreground: #c9d5e8;
+  --muted: #101828;
+  --muted-foreground: #8494ad;
+  --accent: #14203a;
+  --accent-foreground: #dbe4f0;
+  --destructive: #ef4444;
+  --destructive-foreground: #fef2f2;
+  --border: #1b2740;
+  --input: #1b2740;
+  --ring: #8b5cf6;
+  --radius: 0.75rem;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --triad-red: #ef4444;
+  --triad-blue: #3b82f6;
+  --triad-purple: #a855f7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-triad-red: var(--triad-red);
+  --color-triad-blue: var(--triad-blue);
+  --color-triad-purple: var(--triad-purple);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.35);
+}
+
+/* Scrollbars — subtle dark */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2b47;
+  border-radius: 8px;
+}
+
+/* Triad gradient text */
+.triad-gradient {
+  background: linear-gradient(90deg, var(--triad-red), var(--triad-purple), var(--triad-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hero backdrop grid */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 40%, transparent 100%);
+}
+
+/* Track-tinted cards */
+.track-red {
+  --tw-ring-color: color-mix(in srgb, var(--triad-red) 40%, transparent);
+}
+.track-blue {
+  --tw-ring-color: color-mix(in srgb, var(--triad-blue) 40%, transparent);
+}
+.track-purple {
+  --tw-ring-color: color-mix(in srgb, var(--triad-purple) 40%, transparent);
+}
