@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ChevronDown, Zap } from "lucide-react";
-import { SignedIn, SignedOut, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
+import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import { LogoWordmark } from "./logo";
 import { Button } from "@/components/ui/button";
 import { useProgress } from "@/hooks/use-progress";
@@ -113,17 +113,17 @@ export function SiteHeader() {
           )}
           {clerkEnabled ? (
             <>
-              <SignedOut>
+              <Show when="signed-out">
                 <SignInButton mode="modal">
                   <Button variant="ghost" size="sm">Sign in</Button>
                 </SignInButton>
                 <SignUpButton mode="modal">
                   <Button size="sm">Start free</Button>
                 </SignUpButton>
-              </SignedOut>
-              <SignedIn>
+              </Show>
+              <Show when="signed-in">
                 <UserButton />
-              </SignedIn>
+              </Show>
             </>
           ) : (
             <Button size="sm" variant="secondary" asChild>

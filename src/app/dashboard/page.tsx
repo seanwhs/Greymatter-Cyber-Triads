@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
-import { SignInButton, SignedOut } from "@clerk/nextjs";
+import { Show, SignInButton } from "@clerk/nextjs";
 
 const clerkEnabled = !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
 const trackColors = { red: "#ef4444", blue: "#3b82f6", purple: "#a855f7" };
@@ -47,11 +47,11 @@ export default function DashboardPage() {
           </p>
         </div>
         {clerkEnabled && (
-          <SignedOut>
+          <Show when="signed-out">
             <SignInButton mode="modal">
               <Button>Sign in to sync</Button>
             </SignInButton>
-          </SignedOut>
+          </Show>
         )}
       </div>
 
