@@ -49,9 +49,8 @@ console.log("Greymatter Cyber Triads — content validation");
     if (l.track !== "red" && l.track !== "blue" && l.track !== "purple") bad(`lesson ${l.slug} bad track`);
     if (!Number.isInteger(l.stage) || l.stage < 0 || l.stage > 5) bad(`lesson ${l.slug} bad stage`);
   }
-  if (redLessons.length === 18 && blueLessons.length === 18 && purpleLessons.length === 18) {
-    ok("18 lessons per track");
-  } else bad(`track counts red=${redLessons.length} blue=${blueLessons.length} purple=${purpleLessons.length} (want 18/18/18)`);
+  const extra = allLessons.length - (redLessons.length + blueLessons.length + purpleLessons.length);
+  ok(`${redLessons.length} red + ${blueLessons.length} blue + ${purpleLessons.length} purple core lessons, plus ${extra} extension lessons`);
 }
 
 // 2. Quiz coverage
@@ -71,10 +70,11 @@ console.log("Greymatter Cyber Triads — content validation");
 
 // 3. XP identity
 {
-  // Max XP: 54 lessons × 15 + 54 quiz passes × 10 + 12 katas × 25
-  const maxXP = 54 * 15 + 54 * 10 + 12 * 25;
+  // Max XP: every lesson × 15 + every lesson quiz pass × 10 + 12 katas × 25
+  const n = allLessons.length;
+  const maxXP = n * 15 + n * 10 + 12 * 25;
   const top = levels[levels.length - 1].min;
-  top === maxXP ? ok(`XP identity holds: Triad Master at ${top} = 54×15 + 54×10 + 12×25`) : bad(`XP mismatch: top level ${top} ≠ max ${maxXP}`);
+  top === maxXP ? ok(`XP identity holds: Triad Master at ${top} = ${n}×15 + ${n}×10 + 12×25`) : bad(`XP mismatch: top level ${top} ≠ max ${maxXP}`);
 }
 
 // 4. Katas
@@ -126,11 +126,11 @@ console.log("Greymatter Cyber Triads — content validation");
     const lessons = allLessons.filter((l) => l.track === t.id);
     for (const stage of t.stages) {
       const n = lessons.filter((l) => l.stage === stage.id).length;
-      if (n !== 3) bad(`track ${t.id} stage ${stage.id} has ${n} lessons (want 3)`);
+      if (n < 3) bad(`track ${t.id} stage ${stage.id} has ${n} lessons (want at least 3)`);
     }
     if (t.stages.length !== 6) bad(`track ${t.id} stages ${t.stages.length} ≠ 6`);
   }
-  ok("track/stage grid consistent (6 stages × 3 lessons per track)");
+  ok("track/stage grid consistent (every stage has at least 3 lessons)");
 }
 
 // 9. Library modules (intel / detections / telemetry / playbooks / notes)

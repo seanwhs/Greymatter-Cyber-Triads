@@ -2,8 +2,9 @@ import type { Track, Lesson } from "./types";
 import { redLessons } from "./lessons/red";
 import { blueLessons } from "./lessons/blue";
 import { purpleLessons } from "./lessons/purple";
+import { extensionLessons } from "./lessons/extensions";
 
-export const allLessons: Lesson[] = [...redLessons, ...blueLessons, ...purpleLessons];
+export const allLessons: Lesson[] = [...redLessons, ...blueLessons, ...purpleLessons, ...extensionLessons];
 
 export const lessonBySlug: Record<string, Lesson> = Object.fromEntries(
   allLessons.map((l) => [l.slug, l]),

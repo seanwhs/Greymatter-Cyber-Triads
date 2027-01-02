@@ -2,6 +2,7 @@ import type { QuizQ } from "./types";
 import { redQuiz } from "./quiz/red-quiz";
 import { blueQuiz } from "./quiz/blue-quiz";
 import { purpleQuiz } from "./quiz/purple-quiz";
+import { extensionQuiz } from "./quiz/extensions-quiz";
 
 /**
  * Cross-triad arena questions: scenarios where the correct answer requires
@@ -50,7 +51,7 @@ export const triadQuiz: QuizQ[] = [
   { topic: "arena", q: "A regulator asks 'how much of the priority list have you tested?' The purple program's answer should include:", o: ["A matrix screenshot from the SIEM", "Sliced tested coverage, per-behavior evidence dates, known regressions caught, and what remains explicitly untested", "Vendor attestation letter"], a: 1, w: "The loop produces exactly the artifacts the question demands — scores with retest dates and named untested gaps; screenshots are declared coverage, not tested." },
 ];
 
-export const allQuiz: QuizQ[] = [...redQuiz, ...blueQuiz, ...purpleQuiz, ...triadQuiz];
+export const allQuiz: QuizQ[] = [...redQuiz, ...blueQuiz, ...purpleQuiz, ...extensionQuiz, ...triadQuiz];
 
 export const quizByTopic: Record<string, QuizQ[]> = allQuiz.reduce((acc, q) => {
   (acc[q.topic] ||= []).push(q);
