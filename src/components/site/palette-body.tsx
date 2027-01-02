@@ -24,13 +24,14 @@ function buildIndex(): Entry[] {
   const nav: Entry[] = [
     { label: "Home", sub: "greymatter home", href: "/", group: "Pages" },
     { label: "Tracks", sub: "red · blue · purple", href: "/tracks", group: "Pages" },
-    { label: "Quiz arena", sub: "300+ questions", href: "/quiz", group: "Pages" },
+    { label: "Daily drill", sub: "5 questions a day · streaks", href: "/daily", group: "Pages" },
+    { label: "Quiz arena", sub: "440+ questions", href: "/quiz", group: "Pages" },
     { label: "Dashboard", sub: "your progress", href: "/dashboard", group: "Pages" },
     { label: "Leaderboard", sub: "triad rankings", href: "/leaderboard", group: "Pages" },
-    { label: "Games", sub: "six judgment drills", href: "/games", group: "Pages" },
-    { label: "SOC calculators", sub: "queue & coverage math", href: "/tools", group: "Pages" },
+    { label: "Games", sub: "eight judgment drills", href: "/games", group: "Pages" },
+    { label: "SOC calculators", sub: "queue · coverage · AI · PQC · debt", href: "/tools", group: "Pages" },
     { label: "Role paths", sub: "career journeys", href: "/paths", group: "Pages" },
-    { label: "Threat intel library", sub: "12 documented profiles", href: "/intel", group: "Pages" },
+    { label: "Threat intel library", sub: "18 documented profiles", href: "/intel", group: "Pages" },
     { label: "Detection recipes", sub: "the recipe book", href: "/detections", group: "Pages" },
     { label: "Telemetry atlas", sub: "sensor map", href: "/reference/telemetry", group: "Pages" },
     { label: "Casebook", sub: "documented intrusions", href: "/casebook", group: "Pages" },
@@ -135,7 +136,7 @@ export default function PaletteBody({ onClose }: { onClose: () => void }) {
         <div ref={listRef} className="max-h-[55vh] overflow-y-auto p-2">
           {q.trim() === "" && (
             <p className="p-6 text-center text-xs text-muted-foreground">
-              Type to search everything: 54 lessons, 12 intel profiles, recipes, telemetry, ATT&amp;CK IDs, terms.
+              Type to search everything: 76 lessons, 18 intel profiles, recipes, telemetry, ATT&amp;CK IDs, terms.
             </p>
           )}
           {q.trim() !== "" && results.length === 0 && (

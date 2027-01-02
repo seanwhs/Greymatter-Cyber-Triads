@@ -166,6 +166,88 @@ export const katas: Kata[] = [
     ],
     coverage: "An exercise without measures is a fire drill with snacks — numbers or nothing.",
   },
+  // RED — frontier katas
+  {
+    slug: "k-red-agent-chain", track: "red", title: "Authorized agent-injection scenario card",
+    scenario: "Design an indirect prompt-injection engagement against a fictional lab agent with mail and file tools: synthetic payload, canary destinations, expected telemetry, stop conditions — everything a referee could run without you.",
+    skills: ["AI attack surface", "Prompt injection tradecraft", "RoE for AI", "Telemetry prediction"],
+    deliverables: [
+      { id: "surface", label: "Authority-triangle map of the target agent: reads, executes, egress" },
+      { id: "payload", label: "Synthetic, marked payload stored as a versioned artifact — not a clipboard paste" },
+      { id: "chain", label: "Expected chain: retrieval event → steered tool call → canary egress, each with its log" },
+      { id: "canary", label: "Canary tenant/destination named, with teardown steps" },
+      { id: "ledger", label: "AI ledger rows: assistant, deployment, data sent/emitted, transcript location" },
+      { id: "stop", label: "Stop condition and revocation plan if the call goes wider than intended" },
+    ],
+    coverage: "The card is judged on reconstructability: a referee must be able to run, stop and prove the whole scenario from the artifacts alone.",
+  },
+  {
+    slug: "k-red-pqc-recon", track: "red", title: "HNDL vantage and crypto recon plan",
+    scenario: "For a fictional estate, produce the recon plan an HNDL-motivated operator would run: where long-lived secrets flow, what protects them, which vantages sustain bulk capture — and the canary-capture exercise design that measures whether defenders would see it.",
+    skills: ["Recon tradecraft", "Crypto literacy", "Volume thinking", "Exercise design"],
+    deliverables: [
+      { id: "flows", label: "Long-half-life data flow list: exports, backups, inter-DC links, with owners" },
+      { id: "crypto", label: "Crypto inventory extract: key-exchange and certificate algorithms per service" },
+      { id: "vantage", label: "Vantage map: mirror points and capture positions with expected volume signatures" },
+      { id: "canary", label: "Canary-capture exercise plan: synthetic marked dataset, numeric success criterion" },
+      { id: "roe", label: "RoE line: no production secrets captured, ever — the exercise measures detection" },
+    ],
+    coverage: "The plan is judged on honesty: every recon product cites a real telemetry trail the defender could baseline.",
+  },
+  // BLUE — frontier katas
+  {
+    slug: "k-blue-session-record", track: "blue", title: "AI session record, live",
+    scenario: "Stand up the four-field session record for a lab model gateway: schema, source joins, retention by class, and two working detection rules — then run the five-session canary battery and prove the fields survive it.",
+    skills: ["AI telemetry", "Schema design", "Detection engineering", "Canary discipline"],
+    deliverables: [
+      { id: "schema", label: "Session record schema: identity, untrusted-input flag, tool-call set, egress set" },
+      { id: "joins", label: "Field-to-log-class map with the join keys written down" },
+      { id: "retention", label: "Retention and access policy per class, with transcript access approval flow" },
+      { id: "rules", label: "Two rules from the schema (trifecta session, first-seen grant) with test evidence" },
+      { id: "battery", label: "Five-session canary battery run, with per-session expected-vs-observed" },
+    ],
+    coverage: "The kata passes when the battery's sessions answer the trifecta question in one query — no chat exports, no archaeology.",
+  },
+  {
+    slug: "k-blue-mutation-chain", track: "blue", title: "Identity mutation chain, tuned and rehearsed",
+    scenario: "Build the reset → MFA-change → first-seen-device correlation in the lab IdP, tune it with an owned allowlist, write the 10-line response runbook, and measure detection-to-revocation latency on a simulated chain.",
+    skills: ["Identity telemetry", "Rule tuning", "Runbook authorship", "Latency measurement"],
+    deliverables: [
+      { id: "rule", label: "Correlation rule covering all three mutations with a window you can justify" },
+      { id: "allowlist", label: "Helpdesk allowlist with ticket-ID condition, owner and expiry" },
+      { id: "runbook", label: "10-line response runbook that passes the stranger-at-3am test" },
+      { id: "latency", label: "Measured detection→revocation latency on the simulated chain, with the clock started at the alert" },
+      { id: "helpdesk", label: "Helpdesk verification script: callback, manager confirm, ticket first, pressure-as-failure" },
+    ],
+    coverage: "The rule is only half the artifact; the runbook and the measured revocation latency are what the kata actually grades.",
+  },
+  // PURPLE — frontier katas
+  {
+    slug: "k-purple-ai-battery", track: "purple", title: "AI coverage quadrant + canary battery",
+    scenario: "Score the four AI-coverage rows for three fictional AI systems with evidence, build the five-session canary battery, and run one four-bucket analysis that ends in an owned engineering task.",
+    skills: ["Coverage scoring", "AI telemetry", "Canary design", "Gap analysis"],
+    deliverables: [
+      { id: "grid", label: "4 rows × 3 systems scored with evidence or honest zeros" },
+      { id: "battery", label: "Five-session battery: retrieval, benign tool call, guardrail trip, marked egress, unmonitored check" },
+      { id: "expected", label: "Expected event per session, written before the run" },
+      { id: "bucket", label: "One four-bucket walk on the lowest-scoring row, classified with an owner" },
+      { id: "schedule", label: "Battery scheduled against platform updates, not just quarters" },
+    ],
+    coverage: "The battery is the regression test for AI observability; the kata fails if any session's expectation was written after the run.",
+  },
+  {
+    slug: "k-purple-agent-exercise", track: "purple", title: "Agent-incident inject suite",
+    scenario: "Design a one-hour agent-incident exercise: five injects from documented failure modes, decision points, telemetry witnesses, numeric scoring lines — plus the pre-approved revocation runbook the exercise exists to produce.",
+    skills: ["Exercise design", "AI incident response", "Scoring discipline", "Runbook authorship"],
+    deliverables: [
+      { id: "injects", label: "Five inject cards a referee can run: scenario, decision point, witness, scoring line" },
+      { id: "product", label: "Product owner role defined: who answers tool/identity questions in the room" },
+      { id: "scorecard", label: "Scorecard: detection latency and revocation latency, missed injects scored as honest zeros" },
+      { id: "runbook", label: "Pre-approved revocation runbook: kill sessions, revoke grants, freeze source" },
+      { id: "conversion", label: "Findings→owners→homes table: rule, runbook, battery, or next simulation payload" },
+    ],
+    coverage: "The suite is judged on runnability: a referee with no AI background must be able to score every inject from the cards alone.",
+  },
 ];
 
 export const kataBySlug: Record<string, Kata> = Object.fromEntries(katas.map((k) => [k.slug, k]));

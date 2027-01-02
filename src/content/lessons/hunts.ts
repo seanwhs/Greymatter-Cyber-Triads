@@ -22,7 +22,7 @@ export const huntLessons: Lesson[] = [
     attack: { tactic: "Multiple", techniques: [["T1558.003", "Kerberoasting"], ["T1071.004", "DNS"]] },
     cross: { red: "Plan the behaviour you will perform so blue can test it.", blue: "Turn the hypothesis into a rule only after a baseline exists.", purple: "The hypothesis is the shared contract between the two sides." },
     lab: { title: "Write one hypothesis card", brief: "Pick one hunt from the Threat Hunts page and complete a card with all four parts.", steps: ["Choose a hunt from /hunts.", "Write behaviour, data, signal and disproof.", "Record the baseline you would need."], artifact: "A completed four-part hypothesis card.", rubric: ["All four parts present", "Disproof is specific and testable", "Baseline period and false positives named"] },
-    related: ["kerberoasting-rc4-burst"]
+    related: ["p-hypothesis-library", "p-baseline"]
   },
   {
     slug: "hunt-credential-access",
@@ -44,7 +44,7 @@ export const huntLessons: Lesson[] = [
     attack: { tactic: "Credential Access", techniques: [["T1003.001", "LSASS Memory"], ["T1558.003", "Kerberoasting"]] },
     cross: { red: "Run a controlled credential test and log the exact action.", blue: "Write the rule and allowlist only after the lab test fires.", purple: "Compare the two signals to confirm both are visible." },
     lab: { title: "Prove two credential hunts fire", brief: "In a lab domain, run a benign LSASS access and a service-ticket request, then confirm the hunts catch both.", steps: ["Run the controlled action.", "Query the event IDs.", "Record what fired and what did not."], artifact: "A hunt result table with both hunts marked fired or missed.", rubric: ["Both actions logged", "Allowlist documented", "Misses explained"] },
-    related: ["lsass-access-non-system", "kerberoasting-rc4-burst"]
+    related: ["p-variants", "p-sweeps"]
   },
   {
     slug: "hunt-cloud-identity",
@@ -67,6 +67,6 @@ export const huntLessons: Lesson[] = [
     attack: { tactic: "Initial Access / Collection", techniques: [["T1078", "Valid Accounts"], ["T1114.003", "Email Forwarding Rule"], ["T1078.004", "Cloud Accounts"]] },
     cross: { red: "Test whether a forwarding rule is caught without causing user harm.", blue: "Tune the impossible-travel threshold against your real sign-in baseline.", purple: "Confirm the mailbox and sign-in alerts fire together on one test account." },
     lab: { title: "Trigger and tune one identity alert", brief: "Create a test mailbox rule and a distant sign-in in a lab tenant, then tune the alert until only the test fires.", steps: ["Create the rule and sign in from a distant location.", "Check both alerts fire.", "Add allowlist entries for known legitimate sources."], artifact: "A tuned alert configuration and a before/after false-positive count.", rubric: ["Both alerts fire on the test", "Allowlist justified", "False-positive count recorded"] },
-    related: ["new-inbox-forwarding-rule", "impossible-travel-signin", "cloud-role-assumption-new-principal"]
+    related: ["b-cloudlogs", "p-cloudel"]
   }
 ];

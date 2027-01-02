@@ -83,6 +83,20 @@ export interface BudgetScenario {
   why: string;
 }
 
+export interface TrifectaCase {
+  line: string; // an agent session summary line, written like telemetry
+  verdict: "allow" | "flag" | "block";
+  why: string;
+}
+
+export interface MigrationScenario {
+  scene: string;
+  horizon: string;
+  options: { plan: string; why: string }[];
+  best: number;
+  why: string;
+}
+
 export interface AttackTactic {
   id: string;
   name: string;

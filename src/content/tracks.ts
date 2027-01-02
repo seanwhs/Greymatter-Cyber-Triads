@@ -89,11 +89,11 @@ export const xpValues = { lesson: 15, quiz: 10, kata: 25 } as const;
 
 export const levels: { name: string; min: number }[] = [
   { name: "Trace", min: 0 },
-  { name: "Signal", min: 150 },
-  { name: "Sentinel", min: 400 },
-  { name: "Operator", min: 800 },
-  { name: "Huntmaster", min: 1200 },
-  { name: "Triad Master", min: 1650 },
+  { name: "Signal", min: 250 },
+  { name: "Sentinel", min: 700 },
+  { name: "Operator", min: 1250 },
+  { name: "Huntmaster", min: 1850 },
+  { name: "Triad Master", min: 2350 },
 ];
 
 export function levelFor(xp: number): { name: string; min: number; next: number | null; pct: number } {

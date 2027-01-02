@@ -131,6 +131,41 @@ export const paths: RolePath[] = [
     ],
     milestone: "A quarterly program review deck: sliced coverage trend, staged risks, one ask with an owner.",
   },
+  {
+    slug: "ai-security-engineer",
+    name: "AI Security Engineer",
+    blurb: "Own the security of AI systems end to end: enumerate the surface, build the runtime telemetry, write the detections, run the incident.",
+    audience: "Security engineers inheriting the AI estate — the person who gets paged when an agent does something surprising.",
+    steps: [
+      { ref: "r-ai-surface", why: "The authority triangle: how to enumerate AI systems like access surfaces." },
+      { ref: "b-ai-runtime", why: "The four telemetry classes and the session record — your day-one build." },
+      { ref: "p-ai-coverage", why: "Score the AI quadrant honestly; the canary battery is your regression test." },
+      { ref: "r-prompt-ops", why: "How the attacks actually run, so your detections match the chain." },
+      { ref: "p-hunt-ai", why: "The five hypotheses that matter, baselined per agent identity." },
+      { ref: "b-agent-incident", why: "The incident path: confirm, scope, contain, preserve — and the poison-input lifecycle." },
+      { ref: "p-ai-sim", why: "The versioned test set; per-payload verdicts, re-run after every platform update." },
+      { ref: "b-identity-defense", why: "Agent identities live in the IAM world you already defend — grants, revocation, mutation chains." },
+      { ref: "p-agent-exercise", why: "The annual tabletop and quarterly atomic half that keep both humans and rules honest." },
+    ],
+    milestone: "A live session record with two working rules, a scored AI quadrant, and one exercise cycle completed with findings converted.",
+  },
+  {
+    slug: "crypto-migration-lead",
+    name: "Crypto Migration Lead",
+    blurb: "Run the post-quantum migration as a detection and assurance program: inventory, waves, seam detections, and the evidence that survives audit.",
+    audience: "The engineer or architect who just inherited 'make us quantum-ready' — a decade-long program, starting Monday.",
+    steps: [
+      { ref: "r-pqc-objectives", why: "The HNDL calculus: why the deadline is harvest-driven, not quantum-driven." },
+      { ref: "b-pqc-defense", why: "Inventory and the negotiated-group view — the program's first build." },
+      { ref: "p-pqc-assurance", why: "Waves as retest units; the inventory-reality diff as the core artifact." },
+      { ref: "b-edge-harden", why: "Appliances are the crypto estate's weakest segment — the three-column inventory." },
+      { ref: "b-pipeline", why: "The TLS and CT telemetry lives in your pipelines; schema discipline first." },
+      { ref: "b-metrics", why: "Program metrics that survive: diff count trends, not percentages." },
+      { ref: "p-coverage", why: "Score migration assurance in the main grid with retest dates." },
+      { ref: "p-exercise", why: "Wave rehearsal discipline: criteria before the flip, evidence after, rollback proven." },
+    ],
+    milestone: "A standing negotiated-group view, one rehearsed wave with evidence, and a diff list trending down with owners.",
+  },
 ];
 
 export const pathBySlug: Record<string, RolePath> = Object.fromEntries(paths.map((p) => [p.slug, p]));

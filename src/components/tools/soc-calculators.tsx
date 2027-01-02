@@ -221,6 +221,127 @@ function BlindWindowCalc() {
   );
 }
 
+function AgentBlastRadiusCalc() {
+  const [agents, setAgents] = useState(8);
+  const [avgTools, setAvgTools] = useState(6);
+  const [sensitiveTools, setSensitiveTools] = useState(2);
+  const [untrustedPct, setUntrustedPct] = useState(40);
+  const [egressPct, setEgressPct] = useState(25);
+  const m = useMemo(() => {
+    // Sessions per week per agent where all three trifecta legs could meet.
+    const sessionsWeek = agents * 200;
+    const trifectaExposure = agents * (untrustedPct / 100) * (sensitiveTools > 0 ? 1 : 0) * (egressPct / 100);
+    const exposedSessions = sessionsWeek * (untrustedPct / 100) * (egressPct / 100);
+    const monitoredTools = agents * avgTools;
+    const unmonitoredSensitive = Math.max(0, sensitiveTools * agents - monitoredTools * 0.8);
+    return { sessionsWeek, trifectaExposure, exposedSessions, unmonitoredSensitive };
+  }, [agents, avgTools, sensitiveTools, untrustedPct, egressPct]);
+  return (
+    <div className="grid gap-6 md:grid-cols-2">
+      <div className="space-y-3">
+        <Num label="Agents in the estate" value={agents} onChange={setAgents} />
+        <Num label="Average tools per agent" value={avgTools} onChange={setAvgTools} />
+        <Num label="Sensitive tools per agent (payments, mail, secrets)" value={sensitiveTools} onChange={setSensitiveTools} />
+        <Num label="Sessions that read untrusted content" value={untrustedPct} onChange={setUntrustedPct} unit="%" />
+        <Num label="Sessions with external egress capability" value={egressPct} onChange={setEgressPct} unit="%" />
+      </div>
+      <div className="space-y-3">
+        <Out rows={[
+          ["Estimated agent sessions / week", m.sessionsWeek.toLocaleString()],
+          ["Agents meeting the trifecta shape", m.trifectaExposure.toFixed(1)],
+          ["Trifecta-exposed sessions / week", m.exposedSessions.toFixed(0)],
+          ["Verdict", m.trifectaExposure > 3 ? "urgent — inject exercises and the trifecta rule are this quarter's work" : m.trifectaExposure > 0 ? "elevated — score the AI quadrant before expanding tool scopes" : "contained — keep the surface map current"],
+        ]} />
+        <p className="text-xs text-muted-foreground">
+          Rough exposure model from the authority triangle (r-ai-surface): untrusted input × sensitive
+          access × external reach. The honest zero is a fleet where no agent holds both sensitive tools
+          and egress while reading untrusted content — not a fleet you haven't mapped.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function PqcCountdownCalc() {
+  const [services, setServices] = useState(120);
+  const [legacyPct, setLegacyPct] = useState(60);
+  const [wavesPerQuarter, setWavesPerQuarter] = useState(3);
+  const [certDays, setCertDays] = useState(100);
+  const m = useMemo(() => {
+    const legacyServices = services * legacyPct / 100;
+    const wavesNeeded = Math.ceil(legacyServices / Math.max(1, services * 0.2)); // ~20% of estate per wave
+    const quarters = Math.ceil(wavesNeeded / Math.max(0.25, wavesPerQuarter));
+    const renewalsPerYear = services * (365 / Math.max(1, certDays));
+    const renewalsPerWeek = renewalsPerYear / 52;
+    const automationVerdict = renewalsPerWeek > 20 ? "automation mandatory — manual renewal is an outage calendar" : renewalsPerWeek > 5 ? "automation strongly advised" : "manageable — start automating anyway";
+    return { legacyServices, wavesNeeded, quarters, renewalsPerWeek, automationVerdict };
+  }, [services, legacyPct, wavesPerQuarter, certDays]);
+  return (
+    <div className="grid gap-6 md:grid-cols-2">
+      <div className="space-y-3">
+        <Num label="Services in the crypto inventory" value={services} onChange={setServices} />
+        <Num label="Still on legacy key exchange" value={legacyPct} onChange={setLegacyPct} unit="%" />
+        <Num label="Waves per quarter (each ~20% of estate)" value={wavesPerQuarter} onChange={setWavesPerQuarter} step={0.5} />
+        <Num label="Current certificate lifetime" value={certDays} onChange={setCertDays} unit="days" />
+      </div>
+      <div className="space-y-3">
+        <Out rows={[
+          ["Services still legacy", m.legacyServices.toFixed(0)],
+          ["Waves to complete", String(m.wavesNeeded)],
+          ["Quarters at this cadence", String(m.quarters)],
+          ["Certificate renewals / week", m.renewalsPerWeek.toFixed(1)],
+          ["Automation verdict", m.automationVerdict],
+        ]} />
+        <p className="text-xs text-muted-foreground">
+          The CA/Browser schedule (200 days Mar 2026 → 100 Mar 2027 → 47 by 2029) makes renewal
+          automation a deadline, not an aspiration; HNDL makes every legacy quarter a capture
+          opportunity for the adversary. Waves are retest units — score them.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function DetectionDebtCalc() {
+  const [rules, setRules] = useState(450);
+  const [ownerlessPct, setOwnerlessPct] = useState(30);
+  const [retestPct, setRetestPct] = useState(40);
+  const [platformUpdates, setPlatformUpdates] = useState(4);
+  const m = useMemo(() => {
+    const ownerless = rules * ownerlessPct / 100;
+    const untested = rules * (1 - retestPct / 100);
+    // Decay: each platform update silently degrades rules touching that platform.
+    const decayPerYear = rules * (1 - Math.pow(0.97, platformUpdates)) * 3;
+    const debt = ownerless + untested * 0.5 + decayPerYear;
+    const verdict = debt / rules > 0.6 ? "critical — the rule set is folklore, not detection" : debt / rules > 0.35 ? "degrading — schedule a retest sprint before expanding" : "healthy — keep the debt list current";
+    return { ownerless, untested, decayPerYear, debt, verdict };
+  }, [rules, ownerlessPct, retestPct, platformUpdates]);
+  return (
+    <div className="grid gap-6 md:grid-cols-2">
+      <div className="space-y-3">
+        <Num label="Rules in the detection inventory" value={rules} onChange={setRules} step={10} />
+        <Num label="Rules without a named owner" value={ownerlessPct} onChange={setOwnerlessPct} unit="%" />
+        <Num label="Rules retested in the last two quarters" value={retestPct} onChange={setRetestPct} unit="%" />
+        <Num label="Platform updates per year touching the estate" value={platformUpdates} onChange={setPlatformUpdates} />
+      </div>
+      <div className="space-y-3">
+        <Out rows={[
+          ["Ownerless rules", m.ownerless.toFixed(0)],
+          ["Untested rules (2 quarters)", m.untested.toFixed(0)],
+          ["Estimated silent decay / year", m.decayPerYear.toFixed(0)],
+          ["Debt ratio", `${((m.debt / rules) * 100).toFixed(0)}%`],
+          ["Verdict", m.verdict],
+        ]} />
+        <p className="text-xs text-muted-foreground">
+          Detection debt compounds silently: estate and platform changes degrade rules that were
+          honest when written. The debt list (owner, last retest, FP family, next review) is the
+          counter-practice — unscored rules are loans against the incident that finds them.
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export function SocCalculators() {
   return (
     <Tabs defaultValue="logs">
@@ -230,6 +351,9 @@ export function SocCalculators() {
         <TabsTrigger value="chain">Chain probability</TabsTrigger>
         <TabsTrigger value="hunt">Hunt cost</TabsTrigger>
         <TabsTrigger value="blind">Blind window</TabsTrigger>
+        <TabsTrigger value="agent">Agent blast radius</TabsTrigger>
+        <TabsTrigger value="pqc">PQC countdown</TabsTrigger>
+        <TabsTrigger value="debt">Detection debt</TabsTrigger>
       </TabsList>
       <TabsContent value="logs">
         <Card><CardHeader><CardTitle>Log volume & retention planner</CardTitle><CardDescription>Events → GB → dollars, by tier.</CardDescription></CardHeader><CardContent><LogVolumeCalc /></CardContent></Card>
@@ -245,6 +369,15 @@ export function SocCalculators() {
       </TabsContent>
       <TabsContent value="blind">
         <Card><CardHeader><CardTitle>Blind-window calculator</CardTitle><CardDescription>How long sensor death goes unnoticed.</CardDescription></CardHeader><CardContent><BlindWindowCalc /></CardContent></Card>
+      </TabsContent>
+      <TabsContent value="agent">
+        <Card><CardHeader><CardTitle>Agent blast radius</CardTitle><CardDescription>Authority-triangle exposure across the AI estate.</CardDescription></CardHeader><CardContent><AgentBlastRadiusCalc /></CardContent></Card>
+      </TabsContent>
+      <TabsContent value="pqc">
+        <Card><CardHeader><CardTitle>PQC countdown</CardTitle><CardDescription>Waves to done, quarters at this cadence, renewal load.</CardDescription></CardHeader><CardContent><PqcCountdownCalc /></CardContent></Card>
+      </TabsContent>
+      <TabsContent value="debt">
+        <Card><CardHeader><CardTitle>Detection debt</CardTitle><CardDescription>Ownerless, untested, and silently decayed — the rule set's real state.</CardDescription></CardHeader><CardContent><DetectionDebtCalc /></CardContent></Card>
       </TabsContent>
     </Tabs>
   );

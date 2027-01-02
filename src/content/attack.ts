@@ -99,6 +99,7 @@ export const attackTactics: AttackTactic[] = [
       ["T1140", "Deobfuscate/Decode Files", "Decoder execution adjacent to encoded content"],
       ["T1564", "Hide Artifacts", "Expected entries going missing — absence detection counters it"],
       ["T1497", "Virtualization/Sandbox Evasion", "Analysis-aware behavior — sandboxes report the checks"],
+      ["T1696", "Anti-Automation Evasion", "Bot-detection and scraping defenses dodged by automation (new in v20); sub-techniques cover CAPTCHA completion and avoidance"],
     ],
   },
   {
@@ -134,6 +135,9 @@ export const attackTactics: AttackTactic[] = [
       ["T1552.005", "Cloud Instance Metadata API", "Metadata endpoint access from workloads — SSRF's favorite door"],
       ["T1539", "Steal Web Session Cookie", "Cookie theft beats password theft — session anomalies matter"],
       ["T1528", "Steal Application Access Token", "OAuth token theft — token replay from new contexts"],
+      ["T1040", "Network Sniffing", "Bulk capture at mirror points — the HNDL sensor is volume asymmetry, not signatures"],
+      ["T1557", "Adversary-in-the-Middle", "Proxy sign-ins harvest session material; the replay is the tell"],
+      ["T1557.002", "AiTM Site", "Proxy pages that pass MFA through and keep the cookie"],
     ],
   },
   {
@@ -161,6 +165,7 @@ export const attackTactics: AttackTactic[] = [
       ["T1550.002", "Pass the Hash", "NTLM use without interactive origin"],
       ["T1550.003", "Pass the Ticket", "Kerberos tickets in new contexts"],
       ["T1570", "Lateral Tool Transfer", "Tool movement between hosts — transfer volume anomalies"],
+      ["T1210", "Exploitation of Remote Services", "Internal services exploited for movement — patch state is the first sensor"],
     ],
   },
   {

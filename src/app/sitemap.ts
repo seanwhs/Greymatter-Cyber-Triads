@@ -10,7 +10,7 @@ const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://greymatter-cyber-triad
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = [
-    "", "/tracks", "/quiz", "/katas", "/games", "/games/duel", "/games/signal", "/games/chains", "/games/golf", "/games/attributor", "/games/budget",
+    "", "/tracks", "/quiz", "/katas", "/games", "/games/duel", "/games/signal", "/games/chains", "/games/golf", "/games/attributor", "/games/budget", "/games/lockdown", "/games/migration", "/daily",
     "/casebook", "/intel", "/detections", "/reference/attack", "/reference/telemetry", "/reference/glossary", "/playbooks", "/notes", "/resources",
     "/paths", "/tools", "/dashboard", "/leaderboard", "/about", "/ethics",
   ].map((p) => ({ url: `${base}${p}`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: p === "" ? 1 : 0.7 }));

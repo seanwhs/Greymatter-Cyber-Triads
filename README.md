@@ -14,18 +14,19 @@ RED (attack & emulate)  →  evidence  →  BLUE (detect & respond)
 
 | | |
 |---|---|
-| **Curriculum** | 54 lessons — 3 tracks × 6 stages × 3 lessons, each with objectives, sections, key points, ATT&CK mapping, cross-triad views and a lab |
-| **Quizzes** | 310 questions (5 per lesson + 40 cross-triad arena), 80% pass line, weakness-weighted arena |
-| **Katas** | 12 artifact-graded exercises (4 per track) — checklists of deliverables, not opinions |
-| **Casebook** | 21 documented intrusions/detections from public reporting, retold as triad lessons |
-| **Reference** | 15-tactic ATT&CK catalog (v19/v20 era: Stealth + Defense Impairment, v19 crosswalk, v20 AI techniques) with telemetry notes · 189-term glossary |
-| **Intel library** | 12 documented threat profiles — chain, detection notes, safe rehearsal plans (e.g. Cozy Bear → Volt Typhoon → Scattered Spider) |
-| **Recipes & sensors** | 28 detection recipes (hypothesis → join → pitfalls → response) · 16-source telemetry atlas with cost & silent-death notes |
-| **Playbooks & notes** | 8 runnable drill playbooks · 8 field-note essays · Career Compass (cert ladder, ranges, reading) |
-| **Games** | Triad Duel (24) · Signal or Noise (24) · Chain Builder (8) · Detection Golf (12) · Attribution Lab (12 fragments) · Breach Budget (10 scenarios) |
-| **Paths** | 7 role paths (SOC analyst → detection engineer → hunter → purple lead → red operator → cloud defender → program owner) |
-| **Tools** | 5 SOC calculators: log volume, triage queue (Erlang-C), chain-detection probability, hunt cost, blind window |
-| **Progress** | XP identity `xp = 15·lessons + 10·quiz-passes + 25·katas`, 6 levels, 12 badges, leaderboard — all server-derived and idempotent |
+| **Curriculum** | 76 lessons — 3 tracks × 6 stages (25–26 per track) including the 16-lesson Frontier set (AI era, post-quantum, identity & edge), each with objectives, sections, key points, ATT&CK mapping, cross-triad views and a lab |
+| **Quizzes** | 440 questions (5 per lesson + 60 cross-triad arena), 80% pass line, weakness-weighted arena |
+| **Daily drill** | 5 date-seeded questions a day with streaks — the habit engine, separate from XP |
+| **Katas** | 18 artifact-graded exercises (6 per track) — checklists of deliverables, not opinions |
+| **Casebook** | 36 documented intrusions from public reporting, retold as triad lessons — from XZ Utils and Salt Typhoon to GTG-1002, Postmark MCP and Campaign C0068 |
+| **Reference** | 15-tactic ATT&CK catalog (v19 split: Stealth + Defense Impairment, v19 crosswalk, v20 AI techniques T1698/T1699/T1700/T1685.007, verified against the live matrix) with telemetry notes · 267-term glossary |
+| **Intel library** | 18 documented threat profiles — chain, detection notes, safe rehearsal plans (Cozy Bear → Volt Typhoon → Scattered Spider → Silk Typhoon → Qilin → Akira → Ghost → the DPRK IT-worker pipeline) |
+| **Recipes & sensors** | 42 detection recipes (hypothesis → join → pitfalls → response) · 22-source telemetry atlas with cost & silent-death notes |
+| **Playbooks & notes** | 12 runnable drill playbooks (agent incident, PQC wave, helpdesk redline, appliance day) · 12 field-note essays · Career Compass (cert ladder, ranges, reading) |
+| **Games** | Triad Duel (24) · Signal or Noise (24) · Chain Builder (8) · Detection Golf (12) · Attribution Lab (18 fragments) · Breach Budget (10) · Agent Lockdown (16) · Migration Board (10) |
+| **Paths** | 9 role paths (SOC analyst → detection engineer → hunter → purple lead → red operator → cloud defender → program owner → AI security engineer → crypto migration lead) |
+| **Tools** | 8 SOC calculators: log volume, triage queue (Erlang-C), chain-detection probability, hunt cost, blind window, agent blast radius, PQC countdown, detection debt |
+| **Progress** | XP identity `xp = 15·lessons + 10·quiz-passes + 25·katas` — Triad Master at 2350 = 76×15 + 76×10 + 18×25 — 6 levels, 17 badges, leaderboard — all server-derived and idempotent |
 
 ## Stack
 
@@ -50,7 +51,7 @@ Gates:
 ```bash
 npm run validate     # content integrity (XP identity, quiz coverage, link resolution)
 npm run typecheck    # tsc --noEmit
-npm run build        # production build, ~127 static pages
+npm run build        # production build, ~190 static pages
 ```
 
 ## Deploy (GitHub + Vercel, free tier)

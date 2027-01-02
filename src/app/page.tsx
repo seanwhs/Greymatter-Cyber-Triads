@@ -46,12 +46,17 @@ export default function HomePage() {
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
             Attack like the adversary, defend like an engineer, and close the loop that turns
-            every engagement into durable coverage. 54 lessons, 310 questions, 12 artifact-graded
-            katas — plus a working library — 12 threat profiles, a detection recipe book, a telemetry atlas, runnable drill playbooks — all organized around one idea: <span className="text-foreground">the loop</span>.
+            every engagement into durable coverage. {allLessons.length} lessons, {allQuiz.length} questions,{" "}
+            {katas.length} artifact-graded katas — plus a working library — {intelProfiles.length} threat profiles,{" "}
+            {detectionRecipes.length} detection recipes, a {telemetrySources.length}-source telemetry atlas, {playbooks.length} runnable drill
+            playbooks — all organized around one idea: <span className="text-foreground">the loop</span>.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Button size="lg" asChild>
               <Link href="/tracks">Start learning <ArrowRight className="ml-1" /></Link>
+            </Button>
+            <Button size="lg" variant="outline" asChild>
+              <Link href="/daily">Daily drill — 5 questions a day</Link>
             </Button>
             <Button size="lg" variant="outline" asChild>
               <Link href="/quiz">Enter the quiz arena</Link>
@@ -96,7 +101,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4">
           <h2 className="text-center text-3xl font-bold">Three tracks, one discipline</h2>
           <p className="mx-auto mt-2 max-w-xl text-center text-muted-foreground">
-            6 stages and 18 lessons per track, each lesson carrying cross-triad views and an
+            6 stages and 25+ lessons per track, each lesson carrying cross-triad views and an
             artifact-graded lab.
           </p>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -157,11 +162,11 @@ export default function HomePage() {
         </p>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {[
-            { href: "/intel", icon: Radar, color: "#ef4444", title: "Threat Intel Library", desc: "12 documented profiles as training material: chain, detection notes, safe rehearsal plans." },
-            { href: "/detections", icon: FileText, color: "#3b82f6", title: "Detection Recipe Book", desc: "28 written-out recipes: hypothesis, join, pitfalls, FP budget, first response move." },
-            { href: "/reference/telemetry", icon: Database, color: "#a855f7", title: "Telemetry Atlas", desc: "16 sources: events worth paying for, join fields, honest costs, quiet ways they die." },
-            { href: "/playbooks", icon: Target, color: "#a855f7", title: "Drill Playbooks", desc: "8 runnable exercises with timings, artifacts, and the failure modes to avoid." },
-            { href: "/notes", icon: Eye, color: "#3b82f6", title: "Field Notes", desc: "Essays on the practice: dying detections, honest metrics, vishing, agents on the payroll." },
+            { href: "/intel", icon: Radar, color: "#ef4444", title: "Threat Intel Library", desc: "18 documented profiles as training material: chain, detection notes, safe rehearsal plans." },
+            { href: "/detections", icon: FileText, color: "#3b82f6", title: "Detection Recipe Book", desc: "41 written-out recipes: hypothesis, join, pitfalls, FP budget, first response move." },
+            { href: "/reference/telemetry", icon: Database, color: "#a855f7", title: "Telemetry Atlas", desc: "22 sources: events worth paying for, join fields, honest costs, quiet ways they die." },
+            { href: "/playbooks", icon: Target, color: "#a855f7", title: "Drill Playbooks", desc: "12 runnable exercises with timings, artifacts, and the failure modes to avoid." },
+            { href: "/notes", icon: Eye, color: "#3b82f6", title: "Field Notes", desc: "Essays on the practice: dying detections, the agent you hired, the view that moved, the edge of the estate." },
             { href: "/resources", icon: Layers, color: "#64748b", title: "Career Compass", desc: "Cert ladders mapped to the triad, ranges that build real muscle, the canonical shelf." },
           ].map((c) => (
             <Link key={c.href} href={c.href} className="group">
@@ -186,8 +191,8 @@ export default function HomePage() {
           <Card>
             <CardHeader>
               <Trophy className="size-5 text-warning" />
-              <CardTitle>7 role paths + career compass</CardTitle>
-              <CardDescription>Ordered journeys from SOC analyst to program owner, each with a milestone artifact — plus the cert/range map in the Career Compass.</CardDescription>
+              <CardTitle>9 role paths + career compass</CardTitle>
+              <CardDescription>Ordered journeys from SOC analyst to AI security engineer and crypto-migration lead, each with a milestone artifact — plus the cert/range map in the Career Compass.</CardDescription>
             </CardHeader>
             <CardContent>
               <Button variant="ghost" className="px-0" asChild><Link href="/paths">Find your path →</Link></Button>
@@ -196,8 +201,8 @@ export default function HomePage() {
           <Card>
             <CardHeader>
               <Target className="size-5 text-triad-blue" />
-              <CardTitle>6 training games</CardTitle>
-              <CardDescription>Triad Duel, Signal or Noise, Chain Builder, Detection Golf, Attribution Lab and Breach Budget — judgment drills, not trivia.</CardDescription>
+              <CardTitle>8 training games + daily drill</CardTitle>
+              <CardDescription>Triad Duel, Signal or Noise, Chain Builder, Detection Golf, Attribution Lab, Breach Budget, Agent Lockdown and Migration Board — plus a date-seeded Daily Drill with streaks.</CardDescription>
             </CardHeader>
             <CardContent>
               <Button variant="ghost" className="px-0" asChild><Link href="/games">Play →</Link></Button>
@@ -207,7 +212,7 @@ export default function HomePage() {
             <CardHeader>
               <BookOpen className="size-5 text-triad-red" />
               <CardTitle>Casebook</CardTitle>
-              <CardDescription>Documented intrusions retold as triad lessons — what each side should have seen.</CardDescription>
+              <CardDescription>Documented intrusions retold as triad lessons — from XZ Utils and Salt Typhoon to the first autonomous-agent campaign.</CardDescription>
             </CardHeader>
             <CardContent>
               <Button variant="ghost" className="px-0" asChild><Link href="/casebook">Read the casebook →</Link></Button>

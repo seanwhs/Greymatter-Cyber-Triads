@@ -230,13 +230,150 @@ export const playbooks: Playbook[] = [
   },
 ];
 
-export const playbookBySlug: Record<string, Playbook> = Object.fromEntries(
-  playbooks.map((p) => [p.slug, p]),
-);
-
 export const playbookKindLabels: Record<Playbook["kind"], { label: string; blurb: string }> = {
   "technical-drill": { label: "Technical drill", blurb: "Live simulation against real telemetry with scoring" },
   tabletop: { label: "Tabletop", blurb: "Decision rehearsal under timed injects" },
   workshop: { label: "Workshop", blurb: "Artifact-building sessions with commitments" },
   audit: { label: "Audit sprint", blurb: "Measurement of assets/register truth" },
 };
+
+export const frontierPlaybooks: Playbook[] = [
+  {
+    slug: "agent-incident-90",
+    name: "Agent Incident 90",
+    kind: "tabletop",
+    audience: "AI product owners, SOC, purple",
+    duration: "90 minutes",
+    participants: "6-10 (product owner required)",
+    brief: "A support agent read a customer ticket containing instructions; it called the mail tool toward an external address before anyone noticed. The exercise runs the full b-agent-incident path: confirm, scope by trifecta, contain identity and source, preserve transcripts, and handle the poison-input lifecycle.",
+    prep: [
+      "Pre-build the session record for the canary agent (or synthesize one from the schema)",
+      "Write the inject card with the payload text and the steered call",
+      "Confirm the revocation runbook exists — this exercise grades it",
+      "Brief the product owner on their role: they answer tool/identity questions in the room",
+    ],
+    agenda: [
+      { phase: "Inject + confirm", minutes: 15, actions: ["Deliver the ticket inject", "Participants locate the injection in the transcript", "Referee confirms the session id is named"] },
+      { phase: "Scope", minutes: 20, actions: ["Participants write the sibling-session query", "Product owner states which tools and identity the agent holds", "Referee scores whether the trifecta shape was used"] },
+      { phase: "Contain", minutes: 25, actions: ["Participants order containment actions", "Clock: alert → revoked grants + killed sessions", "Freeze the retrieval source and find payload copies"] },
+      { phase: "Preserve + review", minutes: 30, actions: ["Export path for transcripts and tool logs", "The re-arrival rule gets written in the room", "Findings convert to owners and homes"] },
+    ],
+    successCriteria: [
+      "Revocation latency (alert → grants revoked) measured and under the target the runbook promises",
+      "Scoping used the trifecta shape, not 'every session'",
+      "A re-arrival detection written before the exercise ends",
+    ],
+    artifacts: ["Scored inject card", "Sibling-session query", "Containment order with clock times", "Re-arrival rule draft"],
+    failureModes: [
+      "Product owner absent — the room discovers nobody knows the agent's identity",
+      "Scoping to 'all sessions' — wastes the containment window",
+      "Resetting the agent before exporting transcripts — destroys the evidence",
+    ],
+    lessons: ["b-agent-incident", "p-agent-exercise", "b-ai-runtime"],
+  },
+  {
+    slug: "pqc-wave-rehearsal",
+    name: "PQC Wave Rehearsal",
+    kind: "technical-drill",
+    audience: "Platform team, purple, security",
+    duration: "3 hours",
+    participants: "4-8",
+    brief: "Rehearse one migration wave end to end in the lab: canary clients, numeric negotiated-group criteria, downgrade-alert verification, rollback execution, and the post-wave inventory diff. The goal is that the first production wave has no first-time decisions.",
+    prep: [
+      "Lab service + client set negotiated; the negotiated-group view exists",
+      "Wave plan drafted: criteria, rollback triggers, owners",
+      "The downgrade alert deployed with expected FP families documented",
+    ],
+    agenda: [
+      { phase: "Pre-wave view", minutes: 20, actions: ["Record negotiated groups per client-service pair", "Confirm canary client list and criteria in writing"] },
+      { phase: "Flip", minutes: 40, actions: ["Switch the lab service to hybrid negotiation", "Watch the view move; record movement times"] },
+      { phase: "Seam checks", minutes: 45, actions: ["Run the downgrade attempt (client-initiated and induced)", "Verify the alert fires and classifies both cases", "Run the legacy-revival check"] },
+      { phase: "Rollback", minutes: 45, actions: ["Execute the rollback plan", "Prove the view moved back", "Diff the inventory against telemetry"] },
+      { phase: "Debrief", minutes: 30, actions: ["Score the wave like a technique retest", "Update criteria and rollback thresholds", "Schedule the production wave"] },
+    ],
+    successCriteria: [
+      "The negotiated-group view moved and moved back, with evidence",
+      "The downgrade alert fired on both downgrade classes",
+      "Rollback completed without a first-time decision",
+    ],
+    artifacts: ["Wave plan with criteria", "View movement evidence", "Alert firing log", "Rollback proof"],
+    failureModes: [
+      "Criteria agreed after the flip — the wave is unfalsifiable",
+      "Rollback rehearsed but never proven — first production rollback is an outage",
+      "Alert FP families undocumented — the seam detections get suppressed into blindness",
+    ],
+    lessons: ["b-pqc-defense", "p-pqc-assurance", "r-pqc-objectives"],
+  },
+  {
+    slug: "helpdesk-vishing-redline",
+    name: "Helpdesk Vishing Redline",
+    kind: "workshop",
+    audience: "Helpdesk staff, security, HR",
+    duration: "60 minutes",
+    participants: "8-20",
+    brief: "A red-call script attacks the helpdesk's reset flow while the verification script is live. The workshop tunes both: which pressure lines broke composure, which verification steps worked, and where the process needs a hard rule instead of a judgment call.",
+    prep: [
+      "Red-call script written (persona, pressure lines, urgency escalations) — fictional targets only",
+      "The verification script (callback, manager confirm, ticket first) published to the floor",
+      "Agreement that no real resets happen during the exercise",
+    ],
+    agenda: [
+      { phase: "Rules", minutes: 10, actions: ["No real resets; every call is scored", "Referee reads pressure lines from the script, not improv"] },
+      { phase: "Red calls", minutes: 25, actions: ["Three calls with escalating pressure", "Agents run the verification script", "Referee scores: verification held / broke"] },
+      { phase: "Autopsy", minutes: 15, actions: ["Which line almost worked?", "Which step failed under pressure?", "What does the script say now?"] },
+      { phase: "Rewrite", minutes: 10, actions: ["Patch the script: pressure-is-failure rules made explicit", "Publish the new version with a version note"] },
+    ],
+    successCriteria: [
+      "Every pressure line met the script, not a judgment call",
+      "The rewritten script has explicit failure conditions",
+      "The team requests a quarterly repeat",
+    ],
+    artifacts: ["Scored call log", "Rewritten verification script (versioned)", "Pressure-line inventory"],
+    failureModes: [
+      "Improv pressure instead of scripted lines — the exercise measures the caller, not the process",
+      "Real resets performed 'for realism' — the exercise becomes the incident",
+      "No HR in the room — the identity-proofing gap stays invisible",
+    ],
+    lessons: ["b-identity-defense", "hunt-cloud-identity", "p-exercise"],
+  },
+  {
+    slug: "appliance-inventory-day",
+    name: "Appliance Inventory Day",
+    kind: "audit",
+    audience: "Infrastructure, security, network",
+    duration: "Half day",
+    participants: "3-6",
+    brief: "One focused pass over the edge estate: exact builds, telemetry shipped, credentials held — the three-column inventory that decides priority. Ends with heartbeat alerts designed for the worst two devices and an owner per appliance.",
+    prep: [
+      "CMDB export or spreadsheet started; admin access confirmed for each device class",
+      "Vendor advisory feeds bookmarked (build-level)",
+      "Telemetry inventory: what each device ships today, in what format",
+    ],
+    agenda: [
+      { phase: "Enumerate", minutes: 60, actions: ["List every edge device: VPN, file transfer, load balancers, hypervisor hosts", "Record exact build per device from the device, not from memory"] },
+      { phase: "Three columns", minutes: 60, actions: ["Build, telemetry, credentials per device", "Mark which hold domain credentials or session keys"] },
+      { phase: "Rank", minutes: 30, actions: ["Position-plus-silence ranking", "Top two devices get heartbeat + drift alert designs"] },
+      { phase: "Own it", minutes: 30, actions: ["Owner per appliance, named", "Patch-latency tracking started", "Next review date set"] },
+    ],
+    successCriteria: [
+      "Every edge device has build, telemetry and credentials recorded from the device itself",
+      "Heartbeat alerts designed for the two worst devices",
+      "Every device has a named owner",
+    ],
+    artifacts: ["Three-column inventory", "Heartbeat designs for top two", "Owner map"],
+    failureModes: [
+      "Recording 'patched recently' instead of the build number",
+      "Skipping the credentials column — the blast radius stays unknown",
+      "Inventory without owners — a list that decays",
+    ],
+    lessons: ["b-edge-harden", "r-edge-appliances", "b-endpoint"],
+  },
+];
+
+// Merge frontier playbooks before the by-slug map is built.
+playbooks.push(...frontierPlaybooks);
+
+// By-slug map built after all playbooks (core + frontier) are merged.
+export const playbookBySlug: Record<string, Playbook> = Object.fromEntries(
+  playbooks.map((p) => [p.slug, p]),
+);

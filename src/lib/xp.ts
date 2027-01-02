@@ -1,6 +1,9 @@
-import { lessonBySlug } from "@/content/lessons";
+import { lessonBySlug, allLessons } from "@/content/lessons";
+import { katas } from "@/content/katas";
 import { tracks } from "@/content/tracks";
 import type { Track } from "@/content/types";
+
+const katasTotal = katas.length;
 
 /**
  * Server-side XP + badge derivation.
@@ -49,10 +52,13 @@ export function deriveBadges(facts: ProgressFacts): string[] {
   if (katas.size >= 1) out.push("kata-first");
   if (["k-red-manifest", "k-blue-rule", "k-purple-loop"].some((k) => katas.has(k)) &&
       inTrack("red") && inTrack("blue") && inTrack("purple")) out.push("kata-triad");
-  if ([...completed].filter((s) => lessonBySlug[s]?.track === "red").length >= 18) out.push("red-belt");
-  if ([...completed].filter((s) => lessonBySlug[s]?.track === "blue").length >= 18) out.push("blue-belt");
-  if ([...completed].filter((s) => lessonBySlug[s]?.track === "purple").length >= 18) out.push("purple-belt");
-  if (completed.size >= 54 && quizzes.size >= 54 && katas.size >= 12) out.push("triad-master");
+  const trackTotal = (t: Track) => allLessons.filter((l) => l.track === t).length;
+  if ([...completed].filter((s) => lessonBySlug[s]?.track === "red").length >= trackTotal("red")) out.push("red-belt");
+  if ([...completed].filter((s) => lessonBySlug[s]?.track === "blue").length >= trackTotal("blue")) out.push("blue-belt");
+  if ([...completed].filter((s) => lessonBySlug[s]?.track === "purple").length >= trackTotal("purple")) out.push("purple-belt");
+  if (["r-pqc-objectives", "b-pqc-defense", "p-pqc-assurance"].every((s) => completed.has(s))) out.push("pqc-ready");
+  if (["r-ai-surface", "r-prompt-ops", "r-agent-opsec", "b-ai-runtime", "b-agent-incident", "p-ai-coverage", "p-hunt-ai", "p-ai-sim", "p-agent-exercise"].every((s) => completed.has(s))) out.push("ai-sentinel");
+  if (completed.size >= allLessons.length && quizzes.size >= allLessons.length && katas.size >= katasTotal) out.push("triad-master");
   const stageCounts = new Map<string, number>();
   for (const s of completed) {
     const l = lessonBySlug[s];

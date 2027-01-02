@@ -303,3 +303,56 @@ export const fieldNotes: FieldNote[] = [
 export const notesBySlug: Record<string, FieldNote> = Object.fromEntries(
   fieldNotes.map((n) => [n.slug, n]),
 );
+
+export const frontierNotes: FieldNote[] = [
+  {
+    slug: "the-agent-you-hired",
+    title: "The agent you hired",
+    dek: "Agent identities outrank service accounts as the modern insider risk — not because agents are malicious, but because they're obedient.",
+    minutes: 7,
+    tags: ["AI", "identity", "program"],
+    sections: [
+      { h: "Obedience is the attack surface", p: ["A service account does what it's told, and so does an agent — the difference is that an agent's instructions arrive from everywhere: the user, the prompt template, the retrieved document, the PR description. The service account's instructions came from one code path you reviewed. The agent's come from the whole internet, filtered through a retrieval system.", "That's why the authority triangle matters more than the model's guardrails: the guardrails are probabilistic, the triangle is structural. A session that can't reach sensitive tools can't be steered into stealing anything, however persuasive the content."]},
+      { h: "Inventory before intelligence", p: ["The 2026-2027 security fashion is model security: jailbreaks, evals, alignment. The estate-level reality is inventory: which agents exist, which identity each runs as, which tools each holds, which data each reads. Most organizations can't answer those four questions, and until they can, every model-security investment decorates an unenumerated surface.", "The fix is boring and it's the same one that fixed service accounts: a registry, an owner, and a review date. Agents earn their place in the IAM inventory the same way every other non-human identity did."]},
+    ],
+    pull: "An agent is a service account that takes dictation from strangers.",
+  },
+  {
+    slug: "the-view-that-moved",
+    title: "The view that moved",
+    dek: "Migration programs live and die by one question: did the dashboard actually change? The negotiated-group view is the crypto program's only honest witness.",
+    minutes: 6,
+    tags: ["PQC", "metrics", "program"],
+    sections: [
+      { h: "Plans don't migrate, waves do", p: ["Every crypto migration has a slide deck and a spreadsheet, and neither one negotiates TLS. The only artifact that changes when the estate changes is telemetry: the negotiated-group view that says, per service, which key exchange actually ran last hour. When a wave completes, the view moves. When it doesn't move, the wave didn't happen — and the diff is the finding.", "This is the coverage-score lesson wearing a cryptography hat: declared state versus observed state, joined, with the discrepancy owned. The migration that funds itself is the one that can show its view moving per wave."]},
+      { h: "The mixed decade is the attack window", p: ["The estate stays mixed for years, and the seams — downgrades, revivals, shadow certs — are where adversaries will live. Seam detections are built once and watch the entire decade. They're also the rare detection investment that gets better over time, because every wave makes the baselines cleaner and the alerts rarer."]},
+    ],
+    pull: "A migration that can't show its view moving is a press release with an outage budget.",
+  },
+  {
+    slug: "detection-debt-list",
+    title: "The detection-debt list, revisited",
+    dek: "Detection debt compounds like financial debt — and the AI era just drew a huge new credit line: agent runtimes nobody can observe.",
+    minutes: 6,
+    tags: ["program", "detection", "AI"],
+    sections: [
+      { h: "Debt without statements", p: ["Financial debt arrives with statements; detection debt arrives silently, as estates change underneath rules that were honest when written. The IdP updates and the mutation rule's FP family shifts. The agent platform updates and the tool names rotate. Nothing announces the decay — the rule just gets ignored, then suppressed, then deleted.", "The debt list is the counter-practice: every rule's owner, its last retest date, its current FP family, and its next scheduled review. It's unglamorous and it's the only reason a rule set survives its second year."]},
+      { h: "The AI credit line", p: ["Agent runtimes are the new debt frontier: estates deployed them faster than any sensor class in history, and most score honestly at zero on tool-call visibility. The debt isn't that detections are missing — it's that the estate can't be observed at all. The canary battery is the minimum payment: five sessions that prove the pipeline sees agent behavior, re-run after every platform change."]},
+    ],
+    pull: "Every unscored rule is a loan against the incident that finds it.",
+  },
+  {
+    slug: "edge-of-the-estate",
+    title: "The edge of the estate",
+    dek: "Appliances are the crown jewels that don't look like crown jewels — position, credentials and silence, wearing an unassuming IP address.",
+    minutes: 7,
+    tags: ["edge", "inventory", "appliance"],
+    sections: [
+      { h: "The furniture problem", p: ["Nobody fearlessly attacks a database cluster; everyone forgets a VPN concentrator. The furniture problem is why appliance exploitation became the intrusion economy's dependable entry: rarely patched, thinly logged, holding credentials to everything inside. The 2023-2026 waves — file-transfer, VPN, hypervisor — all exploited the same asymmetry.", "The fix starts with the three-column inventory: exact build, telemetry shipped, credentials held. It's a half-day of work, and it converts 'we monitor everything' into 'we monitor six of eleven, and two hold domain credentials' — an honest sentence that starts a real program."]},
+      { h: "Silence is a finding", p: ["Appliances fail quiet, and the quiet is the alert. A heartbeat per source, a config diff on schedule, and an admin-session join to human identity: three cheap sensors that catch the appliance chain's every documented move. None requires new purchases — only the decision to treat the furniture as servers."]},
+    ],
+    pull: "Position plus access plus silence equals priority — the appliance crown-jewel rule.",
+  },
+];
+
+fieldNotes.push(...frontierNotes);

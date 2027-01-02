@@ -11,7 +11,7 @@ import { purpleLessons } from "../src/content/lessons/purple";
 import { allQuiz, triadQuiz } from "../src/content/quiz";
 import { katas, kataBySlug } from "../src/content/katas";
 import { paths } from "../src/content/paths";
-import { duelCards, signalCases, chainCases, golfHoles } from "../src/content/games";
+import { duelCards, signalCases, chainCases, golfHoles, trifectaCases, migrationScenarios } from "../src/content/games";
 import { attackTactics, attackById } from "../src/content/attack";
 import { glossary } from "../src/content/glossary";
 import { casebook } from "../src/content/casebook";
@@ -64,17 +64,18 @@ console.log("Greymatter Cyber Triads — content validation");
     if (q.a < 0 || q.a >= q.o.length) bad(`quiz topic ${q.topic}: answer index out of range`);
     if (!q.w) bad(`quiz topic ${q.topic}: missing explanation`);
   }
-  if (triadQuiz.length === 40) ok("40 cross-triad arena questions");
-  else bad(`triad quiz count ${triadQuiz.length} ≠ 40`);
+  if (triadQuiz.length === 60) ok("60 cross-triad arena questions");
+  else bad(`triad quiz count ${triadQuiz.length} ≠ 60`);
 }
 
 // 3. XP identity
 {
-  // Max XP: every lesson × 15 + every lesson quiz pass × 10 + 12 katas × 25
+  // Max XP: every lesson × 15 + every lesson quiz pass × 10 + every kata × 25
   const n = allLessons.length;
-  const maxXP = n * 15 + n * 10 + 12 * 25;
+  const k = katas.length;
+  const maxXP = n * 15 + n * 10 + k * 25;
   const top = levels[levels.length - 1].min;
-  top === maxXP ? ok(`XP identity holds: Triad Master at ${top} = ${n}×15 + ${n}×10 + 12×25`) : bad(`XP mismatch: top level ${top} ≠ max ${maxXP}`);
+  top === maxXP ? ok(`XP identity holds: Triad Master at ${top} = ${n}×15 + ${n}×10 + ${k}×25`) : bad(`XP mismatch: top level ${top} ≠ max ${maxXP}`);
 }
 
 // 4. Katas
@@ -88,7 +89,7 @@ console.log("Greymatter Cyber Triads — content validation");
     if (k.deliverables.length < 5) bad(`kata ${k.slug} needs ≥5 deliverables`);
   }
   const perTrack = ["red", "blue", "purple"].map((t) => katas.filter((k) => k.track === t).length);
-  perTrack.every((n) => n === 4) ? ok("4 katas per track") : bad(`kata track distribution ${perTrack}`);
+  perTrack.every((n) => n === 6) ? ok("6 katas per track") : bad(`kata track distribution ${perTrack}`);
 }
 
 // 5. Paths
@@ -115,9 +116,9 @@ console.log("Greymatter Cyber Triads — content validation");
     for (const [id] of t.techniques) if (!/^T\d{4}(\.\d{3})?$/.test(id)) bad(`suspicious technique id: ${id}`);
   }
   glossary.length >= 100 ? ok(`${glossary.length} glossary terms`) : bad(`glossary ${glossary.length} < 100`);
-  casebook.length === 21 ? ok("21 casebook entries") : bad(`casebook ${casebook.length} ≠ 21`);
+  casebook.length === 36 ? ok("36 casebook entries") : bad(`casebook ${casebook.length} ≠ 36`);
   casebook.every((c) => c.triad.red && c.triad.blue && c.triad.purple && c.reporting.length > 0) ? ok("casebook triad views complete") : bad("casebook entries missing triad views");
-  badges.length === 15 ? ok("15 badges") : bad(`badges ${badges.length} ≠ 15`);
+  badges.length === 17 ? ok("17 badges") : bad(`badges ${badges.length} ≠ 17`);
 }
 
 // 8. Track/stage consistency
@@ -167,7 +168,7 @@ console.log("Greymatter Cyber Triads — content validation");
   const ns = fieldNotes.map((n) => n.slug);
   ns.filter((x, i) => ns.indexOf(x) !== i).length === 0 && ns.length >= 8 ? ok(`${ns.length} field notes`) : bad(`notes ${ns.length}`);
   for (const n of fieldNotes) if (!n.sections.length || !n.pull) bad(`note ${n.slug} thin`);
-  glossary.length >= 180 ? ok(`${glossary.length} glossary terms (≥180)`) : bad(`glossary ${glossary.length} < 180`);
+  glossary.length >= 240 ? ok(`${glossary.length} glossary terms (≥240)`) : bad(`glossary ${glossary.length} < 240`);
   intelProfiles.every((p) => ["espionage", "financial", "disruption", "mixed"].includes(p.motive)) ? ok("intel motives conform") : bad("bad intel motive");
 }
 
@@ -181,6 +182,14 @@ console.log("Greymatter Cyber Triads — content validation");
   budgetScenarios.length >= 10 ? ok(`${budgetScenarios.length} budget scenarios`) : bad(`budget scenarios ${budgetScenarios.length} < 10`);
   for (const bsc of budgetScenarios) {
     if (bsc.options.length !== 3 || bsc.best < 0 || bsc.best > 2) bad(`budget scenario shape: ${bsc.scene.slice(0, 30)}`);
+  }
+  trifectaCases.length >= 16 ? ok(`${trifectaCases.length} agent-lockdown cases`) : bad(`trifecta cases ${trifectaCases.length} < 16`);
+  for (const t of trifectaCases) {
+    if (!["allow", "flag", "block"].includes(t.verdict) || !t.why) bad("trifecta case shape");
+  }
+  migrationScenarios.length >= 10 ? ok(`${migrationScenarios.length} migration-board scenarios`) : bad(`migration scenarios ${migrationScenarios.length} < 10`);
+  for (const ms of migrationScenarios) {
+    if (ms.options.length !== 3 || ms.best < 0 || ms.best > 2 || !ms.horizon) bad(`migration scenario shape: ${ms.scene.slice(0, 30)}`);
   }
 }
 
