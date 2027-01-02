@@ -32,6 +32,7 @@ const nav: { label: string; href: string; items?: { label: string; href: string;
       { label: "Katas", href: "/katas", desc: "Artifact-graded exercises" },
       { label: "Games", href: "/games", desc: "Six drills: duel → budget" },
       { label: "Drill playbooks", href: "/playbooks", desc: "Runnable exercise designs" },
+      { label: "Threat hunts", href: "/hunts", desc: "Hypotheses with baselines" },
     ],
   },
   {

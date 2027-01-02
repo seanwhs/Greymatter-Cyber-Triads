@@ -190,4 +190,11 @@ export const glossary: GlossaryTerm[] = [
   { term: "v19 crosswalk", def: "The mapping from retired Defense Evasion IDs to Stealth and Defense Impairment successors; every rule inventory needs one after a refactor." },
   { term: "Vishing", def: "Voice phishing targeting help desks, admins, and now agents; process telemetry \u2014 tickets, resets, enrollments \u2014 is the counter-sensor." },
   { term: "Wiper (destructive malware)", def: "Malware whose product is data's absence; detection lives in mass-write and kill behaviors, recovery in the immutability question." },
+
+  { term: "Hunt hypothesis", def: "A testable, behaviour-level statement about what an intruder would do, written before any query runs, so the hunt can be proven wrong." },
+  { term: "Coefficient of variation", def: "Standard deviation divided by the mean of a set of intervals; a near-zero value on query timing is the signature of automated beaconing." },
+  { term: "Allowlist by publisher", def: "Trusting software by its signed publisher and path rather than its name, so renamed malware does not inherit trust." },
+  { term: "Script block logging", def: "PowerShell event 4104, which records the decoded script content; without it, encoded commands are invisible to defenders." },
+  { term: "Break-glass account", def: "An emergency privileged account kept out of daily use; any sign-in to it should page a human." },
+  { term: "Known-good baseline", def: "A recorded picture of normal behaviour for one host role or identity, used to decide whether a deviation is worth an analyst's time." },
 ];
