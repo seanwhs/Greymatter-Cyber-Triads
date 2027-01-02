@@ -95,3 +95,10 @@ consequences-only. Read [ethics](/ethics) before stage 2 of any track.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+
+## GitHub Pages (static export)
+
+Set `PAGES=1` to build a static export into `out/`. The `pages.yml` workflow does this on every push to `main`.
+Dynamic API routes (progress sync, leaderboard) are not part of the static export; the site runs in guest mode there.
+In the repo settings, set Pages source to "GitHub Actions".

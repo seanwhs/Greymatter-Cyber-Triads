@@ -44,6 +44,8 @@ const nav: { label: string; href: string; items?: { label: string; href: string;
       { label: "Telemetry atlas", href: "/reference/telemetry", desc: "The sensor map" },
       { label: "ATT&CK reference", href: "/reference/attack", desc: "The technique catalog" },
       { label: "Glossary", href: "/reference/glossary", desc: "The triad's vocabulary" },
+      { label: "Metrics", href: "/reference/metrics", desc: "MTTD, MTTR, coverage, load" },
+      { label: "Detection patterns", href: "/reference/expansion", desc: "Patterns, hunts, checkpoints" },
       { label: "Field notes", href: "/notes", desc: "Program essays" },
       { label: "Career compass", href: "/resources", desc: "Certs, ranges, reading" },
       { label: "Tools", href: "/tools", desc: "SOC calculators" },
